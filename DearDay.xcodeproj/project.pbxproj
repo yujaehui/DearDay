@@ -138,7 +138,6 @@
 		09BC12262D04974F00B18BA2 /* NetworkMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09BC12242D04968800B18BA2 /* NetworkMonitor.swift */; };
 		09BC12272D04975000B18BA2 /* NetworkMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09BC12242D04968800B18BA2 /* NetworkMonitor.swift */; };
 		09BC12282D04975000B18BA2 /* NetworkMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09BC12242D04968800B18BA2 /* NetworkMonitor.swift */; };
-		09BC122A2D06FE5F00B18BA2 /* ImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09BC12292D06FE5F00B18BA2 /* ImagePicker.swift */; };
 		09F38C7C2CBCE7D500F824D7 /* DearDayApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09F38C7B2CBCE7D500F824D7 /* DearDayApp.swift */; };
 		09F38C7E2CBCE7D500F824D7 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09F38C7D2CBCE7D500F824D7 /* ContentView.swift */; };
 		09F38C802CBCE7D500F824D7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 09F38C7F2CBCE7D500F824D7 /* Assets.xcassets */; };
@@ -283,7 +282,6 @@
 		09BC12082D00528400B18BA2 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		09BC12132D00529900B18BA2 /* DearDayAccessoryWidgetExtensionRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DearDayAccessoryWidgetExtensionRelease.entitlements; sourceTree = "<group>"; };
 		09BC12242D04968800B18BA2 /* NetworkMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMonitor.swift; sourceTree = "<group>"; };
-		09BC12292D06FE5F00B18BA2 /* ImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImagePicker.swift; sourceTree = "<group>"; };
 		09F38C782CBCE7D500F824D7 /* DearDay.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DearDay.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		09F38C7B2CBCE7D500F824D7 /* DearDayApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DearDayApp.swift; sourceTree = "<group>"; };
 		09F38C7D2CBCE7D500F824D7 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -571,7 +569,6 @@
 				09F38CAB2CBFB1C000F824D7 /* DDayImageCardView.swift */,
 				09F38C9F2CBE5FAE00F824D7 /* AnniversaryView.swift */,
 				095B58DC2CD2433C00EC3531 /* SelectDDayTypeAlertView.swift */,
-				09BC12292D06FE5F00B18BA2 /* ImagePicker.swift */,
 				09AF58032D27C4820081A8D0 /* ImageEditorView.swift */,
 			);
 			path = View;
@@ -1005,7 +1002,6 @@
 				09F38C8A2CBCE80900F824D7 /* DDayView.swift in Sources */,
 				09F38CAC2CBFB1C000F824D7 /* DDayImageCardView.swift in Sources */,
 				094664232DCA7735004A8105 /* AppGroupID.swift in Sources */,
-				09BC122A2D06FE5F00B18BA2 /* ImagePicker.swift in Sources */,
 				095B58EB2CD35E3F00EC3531 /* ImageDocumentManager.swift in Sources */,
 				0966B1762CEF5E9300C38430 /* DDayRepositoryProtocol.swift in Sources */,
 			);

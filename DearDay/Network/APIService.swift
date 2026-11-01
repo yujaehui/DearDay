@@ -130,7 +130,7 @@ final class APIService: APIServiceProtocol {
         return ResponseWrapper(data: nil, error: .unknownError)
     }
     
-    // MARK: - Private Helpers
+    // MARK: - 프라이빗 헬퍼
     
     private func fetchSolarDateItems(lunYear: Int, lunMonth: Int, lunDay: Int) async throws -> [SolarDateItem] {
         print(#function)
@@ -168,7 +168,7 @@ final class APIService: APIServiceProtocol {
         task.resume()
         semaphore.wait() // 비동기 작업이 끝날 때까지 대기
         
-        if let error = resultError {
+        if resultError != nil {
             throw APIServiceError.serverError
         }
         

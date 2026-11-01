@@ -72,7 +72,6 @@ final class DDayViewModel: ObservableObject {
     }
 
     func fetchDDay() {
-        print("♻️FETCH♻️")
         
         let dDays = repository.fetchItem()
         dDayItems = dDays.map { DDayItem(from: $0) }
@@ -237,23 +236,8 @@ final class DDayViewModel: ObservableObject {
         }
     }
     
-//    private func loadAllImages() async {
-//        for dDayItem in dDayItems {
-//            dDayImage[dDayItem.pk] = await ImageDocumentManager.shared.loadImageFromDocument(fileName: dDayItem.pk)
-//        }
-//    }
-    
-//    private func loadAllTexts() async {
-//        for dDayItem in dDayItems {
-//            dDayText[dDayItem.pk] = await calculateDDay(dDayItem)
-//        }
-//    }
-    
     // MARK: - 디데이 계산 관련 메서드
     private func calculateDDay(_ dDayItem: DDayItem) async -> String {
-        //네트워크 연결 상태 불안정 - 테스트
-        //try? await Task.sleep(nanoseconds: 1_000_000_000)
-        
         let calendar = Calendar.current
         var adjustedDate = dDayItem.date
         

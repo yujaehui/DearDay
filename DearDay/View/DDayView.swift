@@ -151,7 +151,6 @@ private extension DDayView {
         .scrollContentBackground(.hidden)
         .dsBackground(.groupedBackground)
         .onReceive(NetworkMonitor.shared.$isConnected) { isConnected in
-            print(isConnected)
             if isConnected {
                 viewModel.fetchDDay()
             }
