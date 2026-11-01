@@ -11,10 +11,15 @@ final class DateFormatterManager {
     static let shared = DateFormatterManager()
     private init() {}
     
+    /// 목록·상세·입력 화면에서 자주 불리므로 포매터를 한 번만 만든다.
+    private let dateFormatter: DateFormatter = {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy.MM.dd.E"
+        return formatter
+    }()
+    
     func formatDate(_ date: Date) -> String {
-        let dateFormatter = DateFormatter()
-        dateFormatter.dateFormat = "yyyy.MM.dd.E"
-        return dateFormatter.string(from: date)
+        dateFormatter.string(from: date)
     }
     
     func calculateDDayString(from date: Date, type: DDayType, startFromDayOne: Bool, calendar: Calendar) -> String {
