@@ -97,6 +97,8 @@ enum ShareTemplateKind: Int, CaseIterable, Identifiable {
     }
 
     var englishName: String { spec.name }
+    /// 유료 템플릿인지 — 00 Basic만 무료이고 나머지는 "프리미엄 템플릿" 구매로 열린다.
+    var isPremium: Bool { self != .basic }
 
     /// 투명 스티커 뒤에 깔리는 인스타그램 스토리 배경색. 시트 미리보기도 같은 색을 칠해
     /// 실제 스토리와 똑같이 보이게 한다.

@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B7C8D9E0F1A2B3C4D5E6000B /* CaptureProtectedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C8D9E0F1A2B3C4D5E6000C /* CaptureProtectedView.swift */; };
+		B7C8D9E0F1A2B3C4D5E60009 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C8D9E0F1A2B3C4D5E6000A /* PaywallView.swift */; };
+		B7C8D9E0F1A2B3C4D5E60007 /* PurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C8D9E0F1A2B3C4D5E60008 /* PurchaseManager.swift */; };
 		B7C8D9E0F1A2B3C4D5E60005 /* FontLicenseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C8D9E0F1A2B3C4D5E60006 /* FontLicenseView.swift */; };
 		B7C8D9E0F1A2B3C4D5E60003 /* UIImage+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C8D9E0F1A2B3C4D5E60004 /* UIImage+Extension.swift */; };
 		B7C8D9E0F1A2B3C4D5E60001 /* DDayFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C8D9E0F1A2B3C4D5E60002 /* DDayFormView.swift */; };
@@ -220,6 +223,10 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		B7C8D9E0F1A2B3C4D5E6000D /* DearDay.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = DearDay.storekit; sourceTree = "<group>"; };
+		B7C8D9E0F1A2B3C4D5E6000C /* CaptureProtectedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureProtectedView.swift; sourceTree = "<group>"; };
+		B7C8D9E0F1A2B3C4D5E6000A /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
+		B7C8D9E0F1A2B3C4D5E60008 /* PurchaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseManager.swift; sourceTree = "<group>"; };
 		B7C8D9E0F1A2B3C4D5E60006 /* FontLicenseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontLicenseView.swift; sourceTree = "<group>"; };
 		B7C8D9E0F1A2B3C4D5E60004 /* UIImage+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+Extension.swift"; sourceTree = "<group>"; };
 		B7C8D9E0F1A2B3C4D5E60002 /* DDayFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayFormView.swift; sourceTree = "<group>"; };
@@ -519,6 +526,7 @@
 		09F38C7A2CBCE7D500F824D7 /* DearDay */ = {
 			isa = PBXGroup;
 			children = (
+				B7C8D9E0F1A2B3C4D5E6000D /* DearDay.storekit */,
 				0966B1572CE723C600C38430 /* DearDay.entitlements */,
 				D5A1C0DE5E57E40000000001 /* DesignSystem */,
 				093160F42CF71B720074CDB7 /* ViewModifier */,
@@ -552,6 +560,7 @@
 		09F38C982CBE3EB300F824D7 /* Manager */ = {
 			isa = PBXGroup;
 			children = (
+				B7C8D9E0F1A2B3C4D5E60008 /* PurchaseManager.swift */,
 				09F38C992CBE3EC400F824D7 /* DateFormatterManager.swift */,
 				095B58EA2CD35E3F00EC3531 /* ImageDocumentManager.swift */,
 				095B59082CE3214E00EC3531 /* NotificationManager.swift */,
@@ -562,6 +571,7 @@
 		09F38C9B2CBE4C4400F824D7 /* View */ = {
 			isa = PBXGroup;
 			children = (
+				B7C8D9E0F1A2B3C4D5E6000A /* PaywallView.swift */,
 				B7C8D9E0F1A2B3C4D5E60006 /* FontLicenseView.swift */,
 				B7C8D9E0F1A2B3C4D5E60002 /* DDayFormView.swift */,
 				A9F0C0DE0000000000000100 /* Folder */,
@@ -600,6 +610,7 @@
 		3416C29B1130DD04F6DDE339 /* ShareTemplates */ = {
 			isa = PBXGroup;
 			children = (
+				B7C8D9E0F1A2B3C4D5E6000C /* CaptureProtectedView.swift */,
 				A1B2C3D4E5F6A7B8C9D00002 /* SharePhotoEditState.swift */,
 				F0A1B2C3D4E5F6A7B8C90002 /* Template04PhotoBooth2View.swift */,
 				E0F1A2B3C4D5E6F7A8B90004 /* Template06Calendar2View.swift */,
@@ -946,6 +957,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B7C8D9E0F1A2B3C4D5E6000B /* CaptureProtectedView.swift in Sources */,
+				B7C8D9E0F1A2B3C4D5E60009 /* PaywallView.swift in Sources */,
+				B7C8D9E0F1A2B3C4D5E60007 /* PurchaseManager.swift in Sources */,
 				B7C8D9E0F1A2B3C4D5E60005 /* FontLicenseView.swift in Sources */,
 				B7C8D9E0F1A2B3C4D5E60003 /* UIImage+Extension.swift in Sources */,
 				B7C8D9E0F1A2B3C4D5E60001 /* DDayFormView.swift in Sources */,

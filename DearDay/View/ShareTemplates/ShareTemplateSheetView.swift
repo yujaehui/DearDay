@@ -27,6 +27,8 @@ struct ShareTemplateSheetView: View {
     /// 사진 편집 상태 (메인 사진, 여러 장짜리 템플릿의 칸, 확대/위치, 흑백)
     @StateObject private var photoState: SharePhotoEditState
     @State private var editingPhotoSlot: EditingPhotoSlot?
+    @ObservedObject private var purchases = PurchaseManager.shared
+    @State private var isPresentedPaywall = false
 
     private struct EditingPhotoSlot: Identifiable {
         let kind: ShareTemplateKind
@@ -55,6 +57,11 @@ struct ShareTemplateSheetView: View {
 
     private var kind: ShareTemplateKind {
         ShareTemplateKind(rawValue: selectedTemplate) ?? .basic
+    }
+
+    /// 아직 구매하지 않은 유료 템플릿 — 미리보기와 사진 편집은 되지만 공유는 막고, 미리보기는 캡처되지 않는다.
+    private func isLocked(_ kind: ShareTemplateKind) -> Bool {
+        kind.isPremium && !purchases.isPremiumUnlocked
     }
 
     var body: some View {
@@ -88,6 +95,10 @@ struct ShareTemplateSheetView: View {
                 )
             )
             .presentationDetents([.large])
+        }
+        .sheet(isPresented: $isPresentedPaywall) {
+            PaywallView()
+                .presentationDetents([.height(340)])
         }
     }
 
@@ -167,7 +178,37 @@ struct ShareTemplateSheetView: View {
         }
     }
 
+    @ViewBuilder
     private func previewFrame(width previewWidth: CGFloat, height previewHeight: CGFloat) -> some View {
+        if isLocked(kind) {
+            // 캡처하면 미리보기가 빠지고 뒤의 검은 바탕만 찍힌다 (넷플릭스처럼).
+            // 스와이프와 사진 칸 탭도 보호된 뷰 안에서 처리된다.
+            // 스와이프할 때는 미리보기 안쪽이 아니라 검은 바탕까지 통째로 움직여야 바탕이 드러나지 않는다.
+            CaptureProtectedView {
+                previewContent(width: previewWidth, height: previewHeight, movesWithDrag: false)
+            }
+            .frame(width: previewWidth, height: previewHeight)
+            .background(Color.ds(.template(.black)).clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous)))
+            .overlay(alignment: .topTrailing) { lockBadge.padding(10) }
+            .offset(x: dragTranslation)
+        } else {
+            previewContent(width: previewWidth, height: previewHeight)
+        }
+    }
+
+    private var lockBadge: some View {
+        Image(systemName: "lock.fill")
+            .dsFont(.pretendard(12, .bold))
+            .dsForeground(.onButtonPrimary)
+            .padding(8)
+            .background(Circle().fill(Color.ds(.buttonPrimary).opacity(0.85)))
+            .allowsHitTesting(false)
+            .accessibilityLabel("유료 템플릿")
+    }
+
+    /// - Parameter movesWithDrag: 스와이프 중 미리보기를 손가락을 따라 옮길지. 잠긴 미리보기는 바깥에서
+    ///   바탕과 함께 옮기므로 `false`.
+    private func previewContent(width previewWidth: CGFloat, height previewHeight: CGFloat, movesWithDrag: Bool = true) -> some View {
         let canvas = kind.layoutCanvasSize
         let scale = previewWidth / canvas.width
         let previewKind = kind
@@ -201,9 +242,10 @@ struct ShareTemplateSheetView: View {
             .background(kind.storyBackgroundColor)
             .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).stroke(divider, lineWidth: 1.5))
-            .offset(x: dragTranslation)
+            .offset(x: movesWithDrag ? dragTranslation : 0)
             .gesture(
-                DragGesture()
+                // 잠긴 미리보기는 뷰 자체가 손가락을 따라 움직이므로, 이동 거리는 화면 기준으로 잰다.
+                DragGesture(coordinateSpace: .global)
                     .onChanged { value in dragTranslation = value.translation.width }
                     .onEnded { value in
                         let threshold: CGFloat = 24
@@ -234,9 +276,15 @@ struct ShareTemplateSheetView: View {
                 Button {
                     withAnimation(swipeAnimation) { selectedTemplate = chip.rawValue }
                 } label: {
-                    Text(chip.chipTitle)
+                    HStack(spacing: 2) {
+                        Text(chip.chipTitle)
+                            .tracking(10 * 0.12)
+                        if isLocked(chip) {
+                            Image(systemName: "lock.fill")
+                                .dsFont(.pretendard(7))
+                        }
+                    }
                         .dsFont(.pretendard(10))
-                        .tracking(10 * 0.12)
                         .foregroundStyle(isSelected ? Color.ds(.onButtonPrimary) : subText)
                         .padding(.vertical, 8)
                         .frame(maxWidth: .infinity)
@@ -250,7 +298,7 @@ struct ShareTemplateSheetView: View {
                         )
                 }
                 // 번호만으로는 어떤 템플릿인지 알 수 없으니 VoiceOver에는 영문 이름을 읽어 준다.
-                .accessibilityLabel("\(chip.chipTitle)번 \(chip.englishName) 템플릿")
+                .accessibilityLabel("\(chip.chipTitle)번 \(chip.englishName) 템플릿\(isLocked(chip) ? ", 잠김" : "")")
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }
@@ -261,9 +309,13 @@ struct ShareTemplateSheetView: View {
             share()
         } label: {
             HStack {
-                Text("스토리에 공유")
+                Text(isLocked(kind) ? "잠금 해제하고 공유" : "스토리에 공유")
                     .dsFont(.pretendard(15, .bold))
                 Spacer()
+                if isLocked(kind) {
+                    Image(systemName: "lock.fill")
+                        .dsFont(.pretendard(13, .bold))
+                }
             }
             .padding(.vertical, 18)
             .padding(.horizontal, 24)
@@ -284,6 +336,10 @@ struct ShareTemplateSheetView: View {
     }
 
     private func share() {
+        guard !isLocked(kind) else {
+            isPresentedPaywall = true
+            return
+        }
         guard let image = kind.renderImage(data: data) else { return }
         dismiss()
         onShare(image, "#\(kind.storyBackgroundHex)")
