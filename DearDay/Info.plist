@@ -11,5 +11,22 @@
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Pretendard-Regular.otf</string>
+		<string>Pretendard-Medium.otf</string>
+		<string>Pretendard-SemiBold.otf</string>
+		<string>Pretendard-Bold.otf</string>
+		<string>CourierPrime-Regular.ttf</string>
+		<string>CourierPrime-Bold.ttf</string>
+		<string>Archivo-ExtraBold.ttf</string>
+		<string>Griun_OMIRI-Rg.ttf</string>
+		<string>GreatVibes-Regular.ttf</string>
+		<string>MrDafoe-Regular.ttf</string>
+		<string>KMU80SungkokSerif.otf</string>
+		<string>Diphylleia-Regular.ttf</string>
+		<string>NanumGothicCoding-Regular.ttf</string>
+		<string>NanumGothicCoding-Bold.ttf</string>
+	</array>
 </dict>
 </plist>

@@ -7,6 +7,32 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D0E1F2A3B4C5D6E7F8A90001 /* KMU80SungkokSerif.otf in Resources */ = {isa = PBXBuildFile; fileRef = D0E1F2A3B4C5D6E7F8A90002 /* KMU80SungkokSerif.otf */; };
+		B0C1D2E3F4A5B6C7D8E90005 /* MrDafoe-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B0C1D2E3F4A5B6C7D8E90006 /* MrDafoe-Regular.ttf */; };
+		B0C1D2E3F4A5B6C7D8E90003 /* GreatVibes-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B0C1D2E3F4A5B6C7D8E90004 /* GreatVibes-Regular.ttf */; };
+		E7C0A1B2C3D4E5F600000002 /* Color+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7C0A1B2C3D4E5F600000001 /* Color+Extension.swift */; };
+		E7C0A1B2C3D4E5F600000003 /* Color+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7C0A1B2C3D4E5F600000001 /* Color+Extension.swift */; };
+		E7C0A1B2C3D4E5F600000004 /* Color+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7C0A1B2C3D4E5F600000001 /* Color+Extension.swift */; };
+		E7C0A1B2C3D4E5F600000005 /* Color+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7C0A1B2C3D4E5F600000001 /* Color+Extension.swift */; };
+		D5A1C0DE5E57E4000000000A /* DSColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000002 /* DSColor.swift */; };
+		D5A1C0DE5E57E4000000000B /* DSColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000002 /* DSColor.swift */; };
+		D5A1C0DE5E57E4000000000C /* DSColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000002 /* DSColor.swift */; };
+		D5A1C0DE5E57E4000000000D /* DSColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000002 /* DSColor.swift */; };
+		D5A1C0DE5E57E4000000000E /* DSFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000003 /* DSFont.swift */; };
+		D5A1C0DE5E57E4000000000F /* DSFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000003 /* DSFont.swift */; };
+		D5A1C0DE5E57E40000000010 /* DSFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000003 /* DSFont.swift */; };
+		D5A1C0DE5E57E40000000011 /* DSFont.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000003 /* DSFont.swift */; };
+		D5A1C0DE5E57E40000000012 /* DSModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000004 /* DSModifier.swift */; };
+		D5A1C0DE5E57E40000000013 /* DSModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000004 /* DSModifier.swift */; };
+		D5A1C0DE5E57E40000000014 /* DSModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000004 /* DSModifier.swift */; };
+		D5A1C0DE5E57E40000000015 /* DSModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000004 /* DSModifier.swift */; };
+		D5A1C0DE5E57E40000000017 /* Pretendard-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000006 /* Pretendard-Regular.otf */; };
+		D5A1C0DE5E57E40000000018 /* Pretendard-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000007 /* Pretendard-Medium.otf */; };
+		D5A1C0DE5E57E40000000019 /* Pretendard-SemiBold.otf in Resources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000008 /* Pretendard-SemiBold.otf */; };
+		D5A1C0DE5E57E4000000001A /* Pretendard-Bold.otf in Resources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000009 /* Pretendard-Bold.otf */; };
+		D5A1C0DE5E57E4000000001B /* Pretendard-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000006 /* Pretendard-Regular.otf */; };
+		D5A1C0DE5E57E4000000001C /* Pretendard-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000006 /* Pretendard-Regular.otf */; };
+		D5A1C0DE5E57E4000000001D /* Pretendard-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = D5A1C0DE5E57E40000000006 /* Pretendard-Regular.otf */; };
 		093160CD2CF6E6650074CDB7 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0966B13D2CE71A8700C38430 /* WidgetKit.framework */; };
 		093160CE2CF6E6650074CDB7 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0966B13F2CE71A8700C38430 /* SwiftUI.framework */; };
 		093160D12CF6E6650074CDB7 /* DearDayListWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 093160D02CF6E6650074CDB7 /* DearDayListWidgetBundle.swift */; };
@@ -121,6 +147,13 @@
 		09F38CB32CBFBF2700F824D7 /* SolarDataItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09F38CB22CBFBF2700F824D7 /* SolarDataItem.swift */; };
 		09F38CB52CBFBF3500F824D7 /* SolarDateXMLParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09F38CB42CBFBF3500F824D7 /* SolarDateXMLParser.swift */; };
 		09F38CB72CBFC20600F824D7 /* APIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09F38CB62CBFC20600F824D7 /* APIService.swift */; };
+		C8D51F3BAE4E5B21D3F90014 /* NanumGothicCoding-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C8D51F3BAE4E5B21D3F90015 /* NanumGothicCoding-Regular.ttf */; };
+		C8D51F3BAE4E5B21D3F90016 /* NanumGothicCoding-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C8D51F3BAE4E5B21D3F90017 /* NanumGothicCoding-Bold.ttf */; };
+		DE040D27F30A8C2E777BA059 /* CourierPrime-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C191C780B70B110440DF1678 /* CourierPrime-Regular.ttf */; };
+		D02F74CFCA632C8BE4202923 /* CourierPrime-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0317EFC4D749FB5ECF1A03EB /* CourierPrime-Bold.ttf */; };
+		210E0F5E87A138EBFE057954 /* Archivo-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = C6D80ED3AB9097E703D426A2 /* Archivo-ExtraBold.ttf */; };
+		F1A2B3C4D5E6F7A800000005 /* Griun_OMIRI-Rg.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F1A2B3C4D5E6F7A800000006 /* Griun_OMIRI-Rg.ttf */; };
+		F1A2B3C4D5E6F7A800000003 /* Diphylleia-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F1A2B3C4D5E6F7A800000004 /* Diphylleia-Regular.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -164,6 +197,17 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		D0E1F2A3B4C5D6E7F8A90002 /* KMU80SungkokSerif.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "KMU80SungkokSerif.otf"; sourceTree = "<group>"; };
+		B0C1D2E3F4A5B6C7D8E90006 /* MrDafoe-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "MrDafoe-Regular.ttf"; sourceTree = "<group>"; };
+		B0C1D2E3F4A5B6C7D8E90004 /* GreatVibes-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GreatVibes-Regular.ttf"; sourceTree = "<group>"; };
+		E7C0A1B2C3D4E5F600000001 /* Color+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Extension.swift"; sourceTree = "<group>"; };
+		D5A1C0DE5E57E40000000002 /* DSColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DSColor.swift"; sourceTree = "<group>"; };
+		D5A1C0DE5E57E40000000003 /* DSFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DSFont.swift"; sourceTree = "<group>"; };
+		D5A1C0DE5E57E40000000004 /* DSModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DSModifier.swift"; sourceTree = "<group>"; };
+		D5A1C0DE5E57E40000000006 /* Pretendard-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Pretendard-Regular.otf"; sourceTree = "<group>"; };
+		D5A1C0DE5E57E40000000007 /* Pretendard-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Pretendard-Medium.otf"; sourceTree = "<group>"; };
+		D5A1C0DE5E57E40000000008 /* Pretendard-SemiBold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Pretendard-SemiBold.otf"; sourceTree = "<group>"; };
+		D5A1C0DE5E57E40000000009 /* Pretendard-Bold.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Pretendard-Bold.otf"; sourceTree = "<group>"; };
 		093160CC2CF6E6650074CDB7 /* DearDayListWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DearDayListWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		093160D02CF6E6650074CDB7 /* DearDayListWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DearDayListWidgetBundle.swift; sourceTree = "<group>"; };
 		093160D22CF6E6650074CDB7 /* DearDayListWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DearDayListWidget.swift; sourceTree = "<group>"; };
@@ -227,6 +271,13 @@
 		09F38CB42CBFBF3500F824D7 /* SolarDateXMLParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolarDateXMLParser.swift; sourceTree = "<group>"; };
 		09F38CB62CBFC20600F824D7 /* APIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIService.swift; sourceTree = "<group>"; };
 		09F38CB82CBFC65200F824D7 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C8D51F3BAE4E5B21D3F90015 /* NanumGothicCoding-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NanumGothicCoding-Regular.ttf"; sourceTree = "<group>"; };
+		C8D51F3BAE4E5B21D3F90017 /* NanumGothicCoding-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "NanumGothicCoding-Bold.ttf"; sourceTree = "<group>"; };
+		C191C780B70B110440DF1678 /* CourierPrime-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "CourierPrime-Regular.ttf"; sourceTree = "<group>"; };
+		0317EFC4D749FB5ECF1A03EB /* CourierPrime-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "CourierPrime-Bold.ttf"; sourceTree = "<group>"; };
+		C6D80ED3AB9097E703D426A2 /* Archivo-ExtraBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Archivo-ExtraBold.ttf"; sourceTree = "<group>"; };
+		F1A2B3C4D5E6F7A800000006 /* Griun_OMIRI-Rg.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Griun_OMIRI-Rg.ttf"; sourceTree = "<group>"; };
+		F1A2B3C4D5E6F7A800000004 /* Diphylleia-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Diphylleia-Regular.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -334,6 +385,7 @@
 		095B59012CE20FE700EC3531 /* Extension */ = {
 			isa = PBXGroup;
 			children = (
+				E7C0A1B2C3D4E5F600000001 /* Color+Extension.swift */,
 				095B59042CE2100900EC3531 /* String+Extension.swift */,
 				098A2E2B2D1D72010030DE14 /* View+Extension.swift */,
 			);
@@ -412,6 +464,7 @@
 			isa = PBXGroup;
 			children = (
 				0966B1572CE723C600C38430 /* DearDay.entitlements */,
+				D5A1C0DE5E57E40000000001 /* DesignSystem */,
 				093160F42CF71B720074CDB7 /* ViewModifier */,
 				09F38C982CBE3EB300F824D7 /* Manager */,
 				095B58DE2CD3544200EC3531 /* Realm */,
@@ -486,6 +539,38 @@
 				09BC12242D04968800B18BA2 /* NetworkMonitor.swift */,
 			);
 			path = Network;
+			sourceTree = "<group>";
+		};
+		D5A1C0DE5E57E40000000001 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				D5A1C0DE5E57E40000000002 /* DSColor.swift */,
+				D5A1C0DE5E57E40000000003 /* DSFont.swift */,
+				D5A1C0DE5E57E40000000004 /* DSModifier.swift */,
+				801BF0EDC48C681903A22D9A /* Fonts */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		801BF0EDC48C681903A22D9A /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				D0E1F2A3B4C5D6E7F8A90002 /* KMU80SungkokSerif.otf */,
+				B0C1D2E3F4A5B6C7D8E90006 /* MrDafoe-Regular.ttf */,
+				B0C1D2E3F4A5B6C7D8E90004 /* GreatVibes-Regular.ttf */,
+				D5A1C0DE5E57E40000000006 /* Pretendard-Regular.otf */,
+				D5A1C0DE5E57E40000000007 /* Pretendard-Medium.otf */,
+				D5A1C0DE5E57E40000000008 /* Pretendard-SemiBold.otf */,
+				D5A1C0DE5E57E40000000009 /* Pretendard-Bold.otf */,
+				C8D51F3BAE4E5B21D3F90015 /* NanumGothicCoding-Regular.ttf */,
+				C8D51F3BAE4E5B21D3F90017 /* NanumGothicCoding-Bold.ttf */,
+				C191C780B70B110440DF1678 /* CourierPrime-Regular.ttf */,
+				0317EFC4D749FB5ECF1A03EB /* CourierPrime-Bold.ttf */,
+				C6D80ED3AB9097E703D426A2 /* Archivo-ExtraBold.ttf */,
+				F1A2B3C4D5E6F7A800000006 /* Griun_OMIRI-Rg.ttf */,
+				F1A2B3C4D5E6F7A800000004 /* Diphylleia-Regular.ttf */,
+			);
+			path = Fonts;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -633,6 +718,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D5A1C0DE5E57E4000000001C /* Pretendard-Regular.otf in Resources */,
 				093160D72CF6E6650074CDB7 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -641,6 +727,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D5A1C0DE5E57E4000000001B /* Pretendard-Regular.otf in Resources */,
 				0966B1472CE71A8800C38430 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -649,6 +736,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D5A1C0DE5E57E4000000001D /* Pretendard-Regular.otf in Resources */,
 				09BC12072D00528400B18BA2 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -657,6 +745,20 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D0E1F2A3B4C5D6E7F8A90001 /* KMU80SungkokSerif.otf in Resources */,
+				B0C1D2E3F4A5B6C7D8E90005 /* MrDafoe-Regular.ttf in Resources */,
+				B0C1D2E3F4A5B6C7D8E90003 /* GreatVibes-Regular.ttf in Resources */,
+				D5A1C0DE5E57E40000000017 /* Pretendard-Regular.otf in Resources */,
+				D5A1C0DE5E57E40000000018 /* Pretendard-Medium.otf in Resources */,
+				D5A1C0DE5E57E40000000019 /* Pretendard-SemiBold.otf in Resources */,
+				D5A1C0DE5E57E4000000001A /* Pretendard-Bold.otf in Resources */,
+				C8D51F3BAE4E5B21D3F90014 /* NanumGothicCoding-Regular.ttf in Resources */,
+				C8D51F3BAE4E5B21D3F90016 /* NanumGothicCoding-Bold.ttf in Resources */,
+				DE040D27F30A8C2E777BA059 /* CourierPrime-Regular.ttf in Resources */,
+				D02F74CFCA632C8BE4202923 /* CourierPrime-Bold.ttf in Resources */,
+				210E0F5E87A138EBFE057954 /* Archivo-ExtraBold.ttf in Resources */,
+				F1A2B3C4D5E6F7A800000005 /* Griun_OMIRI-Rg.ttf in Resources */,
+				F1A2B3C4D5E6F7A800000003 /* Diphylleia-Regular.ttf in Resources */,
 				09F38C832CBCE7D500F824D7 /* Preview Assets.xcassets in Resources */,
 				09F38CAE2CBFB9FF00F824D7 /* .gitignore in Resources */,
 				09F38C802CBCE7D500F824D7 /* Assets.xcassets in Resources */,
@@ -670,6 +772,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E7C0A1B2C3D4E5F600000004 /* Color+Extension.swift in Sources */,
+				D5A1C0DE5E57E4000000000C /* DSColor.swift in Sources */,
+				D5A1C0DE5E57E40000000010 /* DSFont.swift in Sources */,
+				D5A1C0DE5E57E40000000014 /* DSModifier.swift in Sources */,
 				093160E72CF6E7340074CDB7 /* RealmConfiguration.swift in Sources */,
 				093160ED2CF6E7410074CDB7 /* DDay.swift in Sources */,
 				094664252DCA77BC004A8105 /* AppGroupID.swift in Sources */,
@@ -696,6 +802,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E7C0A1B2C3D4E5F600000003 /* Color+Extension.swift in Sources */,
+				D5A1C0DE5E57E4000000000B /* DSColor.swift in Sources */,
+				D5A1C0DE5E57E4000000000F /* DSFont.swift in Sources */,
+				D5A1C0DE5E57E40000000013 /* DSModifier.swift in Sources */,
 				0966B16A2CE7393B00C38430 /* DateFormatterManager.swift in Sources */,
 				0966B1652CE7344600C38430 /* SolarDateXMLParser.swift in Sources */,
 				094664242DCA77BC004A8105 /* AppGroupID.swift in Sources */,
@@ -722,6 +832,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E7C0A1B2C3D4E5F600000005 /* Color+Extension.swift in Sources */,
+				D5A1C0DE5E57E4000000000D /* DSColor.swift in Sources */,
+				D5A1C0DE5E57E40000000011 /* DSFont.swift in Sources */,
+				D5A1C0DE5E57E40000000015 /* DSModifier.swift in Sources */,
 				09BC12212D0054B000B18BA2 /* APIServiceProtocol.swift in Sources */,
 				09BC12152D00548D00B18BA2 /* RowStyleViewModifier.swift in Sources */,
 				09BC121F2D0054A900B18BA2 /* DDay.swift in Sources */,
@@ -748,6 +862,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				095B58F32CD8AEBB00EC3531 /* EditDDayView.swift in Sources */,
+				E7C0A1B2C3D4E5F600000002 /* Color+Extension.swift in Sources */,
+				D5A1C0DE5E57E4000000000A /* DSColor.swift in Sources */,
+				D5A1C0DE5E57E4000000000E /* DSFont.swift in Sources */,
+				D5A1C0DE5E57E40000000012 /* DSModifier.swift in Sources */,
 				0966B15E2CE72EA900C38430 /* RealmConfiguration.swift in Sources */,
 				098A2E2E2D1D79E90030DE14 /* ShareDDayImageCardView.swift in Sources */,
 				093160FA2CF847E30074CDB7 /* MainStyleViewModifier.swift in Sources */,
