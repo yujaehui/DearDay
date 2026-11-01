@@ -10,8 +10,8 @@ import SwiftUI
 private struct RowTitle: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .foregroundStyle(.secondary)
-            .font(.callout)
+            .dsForeground(.textSecondary)
+            .dsFont(.callout)
             .lineLimit(1)
     }
 }
@@ -19,16 +19,16 @@ private struct RowTitle: ViewModifier {
 private struct RowDDayText: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .foregroundStyle(.secondary)
-            .font(.title3)
+            .dsForeground(.textSecondary)
+            .dsFont(.title3)
     }
 }
 
 private struct RowDate: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .foregroundStyle(.secondary.opacity(0.8))
-            .font(.caption)
+            .dsForeground(.textTertiary)
+            .dsFont(.caption)
     }
 }
 

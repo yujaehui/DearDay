@@ -83,41 +83,44 @@ struct AnniversaryView: View {
                 HStack {
                     if anniversary.days == 0 {
                         Text("Today")
-                            .foregroundStyle(.red)
-                            .font(.headline)
+                            .dsForeground(.destructive)
+                            .dsFont(.headline)
                     } else {
                         if anniversary.isYear == true,
                            let convertedSolarDateFromLunar = dDayItem.convertedSolarDateFromLunar,
                            let yearDifference = calendar.dateComponents([.year], from: convertedSolarDateFromLunar, to: anniversary.date).year {
                             Text("\(yearDifference + 1) Years")
-                                .foregroundStyle(isPast(anniversary.date) ? .secondary : .primary)
-                                .font(.headline)
+                                .dsForeground(isPast(anniversary.date) ? .textSecondary : .textPrimary)
+                                .dsFont(.headline)
                         } else if anniversary.isYear == true,
                                   let yearDifference = calendar.dateComponents([.year], from: dDayItem.date, to: anniversary.date).year {
                             Text("\(yearDifference + 1) Years")
-                                .foregroundStyle(isPast(anniversary.date) ? .secondary : .primary)
-                                .font(.headline)
+                                .dsForeground(isPast(anniversary.date) ? .textSecondary : .textPrimary)
+                                .dsFont(.headline)
                         } else {
                             Text("\(anniversary.days) Days")
-                                .foregroundStyle(isPast(anniversary.date) ? .secondary : .primary)
-                                .font(.headline)
+                                .dsForeground(isPast(anniversary.date) ? .textSecondary : .textPrimary)
+                                .dsFont(.headline)
                         }
                         
                         if isToday(anniversary.date) {
                             Image(systemName: "arrowtriangle.left.fill")
-                                .foregroundStyle(.red)
-                                .font(.footnote)
+                                .dsForeground(.destructive)
+                                .dsFont(.footnote)
                         }
                     }
                 }
                 
                 Text(DateFormatterManager.shared.formatDate(anniversary.date))
-                    .foregroundStyle(.secondary)
-                    .font(.subheadline)
+                    .dsForeground(.textSecondary)
+                    .dsFont(.subheadline)
             }
             .padding(.vertical, 8)
+            .listRowBackground(Color.ds(.background))
         }
         .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .dsBackground(.background)
     }
     
     private func isPast(_ date: Date) -> Bool {

@@ -14,21 +14,21 @@ struct SelectDDayTypeAlertView: View {
     
     var body: some View {
         ZStack {
-            Color.secondary.opacity(0.8)
+            Color.ds(.dim).opacity(0.8)
                 .edgesIgnoringSafeArea(.all)
             
             VStack {
                 VStack(alignment: .leading, spacing: 20) {
                     HStack {
                         Text("계산 방법을 선택하세요")
-                            .foregroundStyle(.secondary)
+                            .dsForeground(.textSecondary)
                         Spacer()
                         Button {
                             isPresentedSelectDDayTypeAlertView.toggle()
                         } label: {
                             Image(systemName: "xmark")
-                                .foregroundStyle(.secondary)
-                                .font(.title3)
+                                .dsForeground(.textSecondary)
+                                .dsFont(.title3)
                         }
                     }
                     .padding(.bottom)
@@ -40,11 +40,10 @@ struct SelectDDayTypeAlertView: View {
                     } label: {
                         VStack(alignment: .leading, spacing: 10) {
                             Text("D-Day")
-                                .foregroundStyle(.primary)
-                                .font(.title3)
-                                .fontWeight(.bold)
+                                .dsForeground(.textPrimary)
+                                .dsFont(.title3Bold)
                             Text("시험, 생일 등 (D+는 0부터 시작)")
-                                .foregroundStyle(.secondary)
+                                .dsForeground(.textSecondary)
                         }
                     }
                     
@@ -57,18 +56,17 @@ struct SelectDDayTypeAlertView: View {
                     } label: {
                         VStack(alignment: .leading, spacing: 10) {
                             Text("날짜 수")
-                                .foregroundStyle(.primary)
-                                .font(.title3)
-                                .fontWeight(.bold)
+                                .dsForeground(.textPrimary)
+                                .dsFont(.title3Bold)
                             Text("연인 기념일 등 (D+는 1부터 시작)")
-                                .foregroundStyle(.secondary)
+                                .dsForeground(.textSecondary)
                         }
                     }
                 }
                 .padding(.vertical)
                 .padding(.horizontal)
-                .background(.background)
-                .cornerRadius(8)
+                .dsBackground(.surface)
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
                 .padding()
                 
             }

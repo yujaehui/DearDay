@@ -8,7 +8,7 @@
 import WidgetKit
 import SwiftUI
 
-// MARK: - Provider
+// MARK: - 프로바이더
 struct Provider: AppIntentTimelineProvider {
     private var apiService = APIService()
 
@@ -113,7 +113,7 @@ extension Provider {
     }
 }
 
-// MARK: - Entry
+// MARK: - 엔트리
 struct SelectedDDayEntry: TimelineEntry {
     let date: Date
     let configuration: ConfigurationDearDayIntent
@@ -122,7 +122,7 @@ struct SelectedDDayEntry: TimelineEntry {
     let backgroundImage: UIImage?
 }
 
-// MARK: - EntryView
+// MARK: - 엔트리 뷰
 struct DearDayWidgetEntryView: View {
     @Environment(\.widgetFamily) var widgetFamily
     var entry: Provider.Entry
@@ -131,10 +131,10 @@ struct DearDayWidgetEntryView: View {
         switch widgetFamily {
         case .systemSmall:
             SmallWidgetView(entry: entry)
-                .containerBackground(.clear, for: .widget)
+                .containerBackground(Color.ds(.background), for: .widget)
         default:
             MediumAndLargeWidgetView(entry: entry)
-                .containerBackground(.clear, for: .widget)
+                .containerBackground(Color.ds(.background), for: .widget)
         }
     }
 }
@@ -147,15 +147,15 @@ struct SmallWidgetView: View {
             VStack {
                 VStack(alignment: .leading) {
                     Text(entry.dDay.title)
-                        .foregroundStyle(.white)
-                        .font(.system(size: 14))
+                        .dsForeground(.onPhoto)
+                        .dsFont(.pretendard(14))
                         .lineLimit(1)
                     Spacer()
                     HStack {
                         Spacer()
                         Text(entry.dDayText)
-                            .foregroundStyle(.white)
-                            .font(.system(size: 23.8))
+                            .dsForeground(.onPhoto)
+                            .dsFont(.pretendard(23.8))
                     }
                 }
                 .padding()
@@ -170,15 +170,15 @@ struct SmallWidgetView: View {
         } else {
             VStack(spacing: 10) {
                 Text(entry.dDayText)
-                    .foregroundStyle(.secondary)
-                    .font(.title)
+                    .dsForeground(.textSecondary)
+                    .dsFont(.title)
                 Text(entry.dDay.title)
-                    .foregroundStyle(.secondary)
-                    .font(.caption)
+                    .dsForeground(.textSecondary)
+                    .dsFont(.caption)
                     .lineLimit(1)
                 Text(DateFormatterManager.shared.formatDate(entry.dDay.date))
-                    .foregroundStyle(.secondary.opacity(0.8))
-                    .font(.caption)
+                    .dsForeground(.textTertiary)
+                    .dsFont(.caption)
             }
             .padding()
         }
@@ -193,25 +193,25 @@ struct MediumAndLargeWidgetView: View {
             VStack {
                 VStack(alignment: .leading) {
                     Text(entry.dDay.title)
-                        .foregroundStyle(.white)
-                        .font(.title3)
+                        .dsForeground(.onPhoto)
+                        .dsFont(.title3)
                         .lineLimit(1)
                     Spacer()
                     HStack {
                         VStack(alignment: .leading) {
                             Text("\(DateFormatterManager.shared.formatDate(entry.dDay.date))\(entry.dDay.isLunarDate ? " (음력)" : "")")
-                                .foregroundStyle(.white.opacity(0.8))
-                                .font(.callout)
+                                .dsForeground(.onPhotoSecondary)
+                                .dsFont(.callout)
                             if entry.dDay.repeatType != .none {
                                 Text("[\(entry.dDay.repeatType.rawValue) 반복]")
-                                    .foregroundStyle(.white.opacity(0.8))
-                                    .font(.caption)
+                                    .dsForeground(.onPhotoSecondary)
+                                    .dsFont(.caption)
                             }
                         }
                         Spacer()
                         Text(entry.dDayText)
-                            .foregroundStyle(.white)
-                            .font(.largeTitle)
+                            .dsForeground(.onPhoto)
+                            .dsFont(.largeTitle)
                     }
                 }
                 .padding()
@@ -246,7 +246,7 @@ struct MediumAndLargeWidgetView: View {
     }
 }
 
-// MARK: - Widget
+// MARK: - 위젯
 struct DearDayWidget: Widget {
     let kind: String = "DearDayIntentWidget"
 
@@ -257,6 +257,8 @@ struct DearDayWidget: Widget {
             provider: Provider()
         ) { entry in
             DearDayWidgetEntryView(entry: entry)
+                // 따로 지정하지 않은 텍스트도 디자인 시스템 폰트를 쓰도록 기본값 설정
+                .dsFont(.body)
         }
         .configurationDisplayName("D-Day Single Widget")
         .description("Displays a single D-Day.")

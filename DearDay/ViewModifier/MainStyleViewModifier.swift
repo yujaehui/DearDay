@@ -10,8 +10,8 @@ import SwiftUI
 private struct MainTitle: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .foregroundStyle(.secondary)
-            .font(.title3)
+            .dsForeground(.textSecondary)
+            .dsFont(.title3)
             .lineLimit(1)
     }
 }
@@ -19,32 +19,32 @@ private struct MainTitle: ViewModifier {
 private struct MainDDayText: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .foregroundStyle(.secondary)
-            .font(.largeTitle)
+            .dsForeground(.textSecondary)
+            .dsFont(.largeTitle)
     }
 }
 
 private struct MainErrorText: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .foregroundStyle(.red)
-            .font(.callout)
+            .dsForeground(.destructive)
+            .dsFont(.callout)
     }
 }
 
 private struct MainDate: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .foregroundStyle(.secondary.opacity(0.8))
-            .font(.callout)
+            .dsForeground(.textTertiary)
+            .dsFont(.callout)
     }
 }
 
 private struct MainRepeatType: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .foregroundStyle(.secondary.opacity(0.8))
-            .font(.caption)
+            .dsForeground(.textTertiary)
+            .dsFont(.caption)
     }
 }
 

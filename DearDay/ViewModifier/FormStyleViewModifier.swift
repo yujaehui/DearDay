@@ -10,7 +10,7 @@ import SwiftUI
 private struct FormDate: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .font(.title)
+            .dsFont(.title)
             .frame(maxWidth: .infinity)
             .multilineTextAlignment(.center)
     }
@@ -19,7 +19,7 @@ private struct FormDate: ViewModifier {
 private struct FormConvertedDate: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .foregroundStyle(.secondary)
+            .dsForeground(.textSecondary)
             .frame(maxWidth: .infinity)
             .multilineTextAlignment(.center)
     }

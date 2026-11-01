@@ -41,7 +41,7 @@ struct DDayView: View {
                 ToolbarContent()
             }
         }
-        .tint(.secondary)
+        .dsTint(.textSecondary)
     }
 }
 
@@ -50,13 +50,15 @@ private extension DDayView {
     func DDayEmptyView() -> some View {
         VStack(spacing: 10) {
             Text("기억하고 싶은 순간을 기록하세요.")
-                .foregroundStyle(.secondary)
-                .font(.title3)
+                .dsForeground(.textSecondary)
+                .dsFont(.title3)
             Text("상단의 + 버튼을 눌러 D-DAY를 추가할 수 있습니다.")
-                .foregroundStyle(.secondary.opacity(0.8))
-                .font(.caption)
+                .dsForeground(.textTertiary)
+                .dsFont(.caption)
         }
         .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .dsBackground(.groupedBackground)
     }
     
     @ViewBuilder
@@ -64,11 +66,12 @@ private extension DDayView {
         List {
             if viewModel.isGrouped {
                 ForEach(viewModel.sortedAndGroupedDDayItems, id: \.key) { group in
-                    Section(header: Text(group.key.rawValue)) {
+                    Section(header: Text(group.key.rawValue).dsText(.footnote, .textSecondary)) {
                         ForEach(group.value, id: \.pk) { dDayItem in
                             NavigationLink(destination: DDayDetailView(dDayItem: dDayItem, viewModel: viewModel)) {
                                 DDayCardView(dDayItem: dDayItem, dDayText: viewModel.dDayText[dDayItem.pk] ?? "")
                             }
+                            .listRowBackground(Color.ds(.surface))
                         }
                     }
                 }
@@ -77,9 +80,12 @@ private extension DDayView {
                     NavigationLink(destination: DDayDetailView(dDayItem: dDayItem, viewModel: viewModel)) {
                         DDayCardView(dDayItem: dDayItem, dDayText: viewModel.dDayText[dDayItem.pk] ?? "")
                     }
+                    .listRowBackground(Color.ds(.surface))
                 }
             }
         }
+        .scrollContentBackground(.hidden)
+        .dsBackground(.groupedBackground)
         .onReceive(NetworkMonitor.shared.$isConnected) { isConnected in
             print(isConnected)
             if isConnected {
@@ -92,15 +98,17 @@ private extension DDayView {
     func ToolbarContent() -> some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
             Text("Dear Day")
-                .foregroundStyle(.secondary)
-                .font(.headline)
+                .dsForeground(.textSecondary)
+                .dsFont(.headline)
+                // 툴바가 커스텀 폰트 너비를 작게 잡아 "De…"로 잘리던 문제 — 글자 크기대로 자리를 잡게 한다.
+                .fixedSize()
         }
         ToolbarItem(placement: .topBarTrailing) {
             Button {
                 isPresentedSelectDDayTypeAlertView.toggle()
             } label: {
                 Image(systemName: "plus")
-                    .foregroundStyle(.secondary)
+                    .dsForeground(.textSecondary)
             }
         }
         ToolbarItem(placement: .topBarTrailing) {
@@ -126,7 +134,7 @@ private extension DDayView {
             }
         } label: {
             Image(systemName: "ellipsis")
-                .foregroundStyle(.secondary)
+                .dsForeground(.textSecondary)
                 .rotationEffect(.degrees(90))
         }
     }

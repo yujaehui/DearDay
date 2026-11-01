@@ -160,7 +160,7 @@ struct AccessoryRectangularView: View {
         VStack(spacing: 5) {
             Text(entry.title)
             Text(entry.dDayText)
-                .font(.system(size: 25))
+                .dsFont(.pretendard(25))
         }
     }
 }
@@ -179,6 +179,8 @@ struct DearDayAccessoryWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: kind, provider: Provider()) { entry in
             DearDayAccessoryWidgetEntryView(entry: entry)
+                // 따로 지정하지 않은 텍스트도 디자인 시스템 폰트를 쓰도록 기본값 설정
+                .dsFont(.body)
         }
         .configurationDisplayName("D-Day Accessory Widget")
         .description("Displays a accessory D-Day.")

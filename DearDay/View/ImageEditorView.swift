@@ -66,7 +66,7 @@ struct ImageEditorView: View {
 }
 
 private extension ImageEditorView {
-    // MARK: - ImageEditor
+    // MARK: - 이미지 편집 영역
     @ViewBuilder
     private func imageEditor() -> some View {
         if let image = selectedImage {
@@ -83,13 +83,13 @@ private extension ImageEditorView {
             .coordinateSpace(name: "CROPVIEW")
             .gesture(dragGesture())
             .gesture(magnificationGesture())
-            .background { Color.secondary }
+            .background { Color.ds(.dim) }
             .overlay { isGridAppear ? GridOverlay() : nil }
             .aspectRatio(aspectRatio, contentMode: .fit)
             .clipped()
         } else {
             Text("이미지가 선택되지 않았습니다.")
-                .foregroundColor(.secondary)
+                .dsForeground(.textSecondary)
         }
     }
     
@@ -174,7 +174,7 @@ private extension ImageEditorView {
             }
     }
     
-    //MARK: - EditorControls
+    //MARK: - 편집 컨트롤
     @ViewBuilder
     private func editorControls() -> some View {
         VStack {
@@ -185,8 +185,8 @@ private extension ImageEditorView {
                         toggleOrientation()
                     } label: {
                         Image(systemName: isPortrait ? "checkmark.rectangle.portrait" : "rectangle.portrait")
-                            .font(.title2)
-                            .foregroundColor(isPortrait ? .yellow : .gray)
+                            .dsFont(.title2)
+                            .dsForeground(isPortrait ? .selection : .textTertiary)
                     }
                     
                     Button {
@@ -194,8 +194,8 @@ private extension ImageEditorView {
                         toggleOrientation()
                     } label: {
                         Image(systemName: !isPortrait ? "checkmark.rectangle" : "rectangle")
-                            .font(.title2)
-                            .foregroundColor(!isPortrait ? .yellow : .gray)
+                            .dsFont(.title2)
+                            .dsForeground(!isPortrait ? .selection : .textTertiary)
                     }
                 }
                 .padding()
@@ -209,8 +209,8 @@ private extension ImageEditorView {
                     } label: {
                         Text(aspectRatios[index].name)
                             .padding()
-                            .font(.callout)
-                            .foregroundColor(selectedRatioIndex == index ? .yellow : .secondary)
+                            .dsFont(.callout)
+                            .dsForeground(selectedRatioIndex == index ? .selection : .textSecondary)
                     }
                 }
             }
@@ -238,7 +238,7 @@ private extension ImageEditorView {
 }
 
 struct GridOverlay: View {
-    var lineColor: Color = .white.opacity(0.5)
+    var lineColor: Color = Color.ds(.onPhoto).opacity(0.5)
     var lineWidth: CGFloat = 1
     
     var body: some View {

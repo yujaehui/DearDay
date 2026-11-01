@@ -8,7 +8,7 @@
 import WidgetKit
 import SwiftUI
 
-// MARK: - Provider
+// MARK: - 프로바이더
 struct Provider: AppIntentTimelineProvider {
     private var apiService = APIService()
 
@@ -115,7 +115,7 @@ extension Provider {
     }
 }
 
-// MARK: - Entry
+// MARK: - 엔트리
 struct SelectedDDayEntry: TimelineEntry {
     let date: Date
     let configuration: ConfigurationDearDayListIntent
@@ -128,7 +128,7 @@ struct SelectedDDay: Identifiable {
     let dDayText: String
 }
 
-// MARK: - EntryView
+// MARK: - 엔트리 뷰
 struct DearDayListWidgetEntryView: View {
     @Environment(\.widgetFamily) var widgetFamily
     var entry: Provider.Entry
@@ -137,10 +137,10 @@ struct DearDayListWidgetEntryView: View {
         switch widgetFamily {
         case .systemMedium:
             MediumListWidgetView(entry: entry)
-                .containerBackground(.clear, for: .widget)
+                .containerBackground(Color.ds(.background), for: .widget)
         case .systemLarge:
             LargeListWidgetView(entry: entry)
-                .containerBackground(.clear, for: .widget)
+                .containerBackground(Color.ds(.background), for: .widget)
         default:
             Text("")
         }
@@ -154,11 +154,11 @@ struct MediumListWidgetView: View {
         if entry.selectedDDays.isEmpty {
             VStack(spacing: 10) {
                 Image(systemName: "plus")
-                    .foregroundStyle(.secondary.opacity(0.8))
-                    .font(.title)
+                    .dsForeground(.textTertiary)
+                    .dsFont(.title)
                 Text("위젯 편집 > 디데이 목록을 설정해주세요.")
-                    .foregroundStyle(.secondary)
-                    .font(.caption)
+                    .dsForeground(.textSecondary)
+                    .dsFont(.caption)
             }
         } else {
             VStack(alignment: .leading, spacing: 10) {
@@ -185,11 +185,11 @@ struct LargeListWidgetView: View {
         if entry.selectedDDays.isEmpty {
             VStack(spacing: 10) {
                 Image(systemName: "plus")
-                    .foregroundStyle(.secondary.opacity(0.8))
-                    .font(.title)
+                    .dsForeground(.textTertiary)
+                    .dsFont(.title)
                 Text("위젯 편집 > 디데이 목록을 설정해주세요.")
-                    .foregroundStyle(.secondary)
-                    .font(.caption)
+                    .dsForeground(.textSecondary)
+                    .dsFont(.caption)
             }
         } else {
             VStack(alignment: .leading, spacing: 10) {
@@ -213,7 +213,7 @@ struct LargeListWidgetView: View {
     }
 }
 
-// MARK: - Widget
+// MARK: - 위젯
 struct DearDayListWidget: Widget {
     let kind: String = "DearDayWidget"
     
@@ -224,6 +224,8 @@ struct DearDayListWidget: Widget {
             provider: Provider()
         ) { entry in
             DearDayListWidgetEntryView(entry: entry)
+                // 따로 지정하지 않은 텍스트도 디자인 시스템 폰트를 쓰도록 기본값 설정
+                .dsFont(.body)
         }
         .configurationDisplayName("D-Day List Widget")
         .description("Displays a list of D-Days.")

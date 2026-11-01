@@ -63,7 +63,7 @@ private extension DDayDetailView {
                     isPresentedAnniversaryView.toggle()
                 } label: {
                     Text("기념일 보기")
-                        .foregroundStyle(.secondary)
+                        .dsForeground(.textSecondary)
                 }
             }
         }
@@ -93,7 +93,7 @@ private extension DDayDetailView {
             }
         } label: {
             Image(systemName: "ellipsis")
-                .foregroundStyle(.secondary)
+                .dsForeground(.textSecondary)
                 .rotationEffect(.degrees(90))
         }
     }
