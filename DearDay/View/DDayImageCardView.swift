@@ -12,15 +12,24 @@ struct DDayImageCardView: View {
     var dDayItem: DDayItem
     var dDayText: String
     var dDayImage: UIImage?
+    /// 공유 시트 사진 편집기에서 설정한 확대/위치 (공유 템플릿 00 전용). `nil`이면(상세 화면)
+    /// 사진을 원래대로 보여준다.
+    var photoAdjustment: PhotoAdjustment? = nil
+    var photoGrayscale = false
     
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             Text(dDayItem.title)
                 .asMainTitle()
             if let image = dDayImage {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFit()
+                if let photoAdjustment {
+                    FlexibleAdjustedPhoto(image: image, adjustment: photoAdjustment, grayscale: photoGrayscale)
+                        .shareSlotTappable(0)
+                } else {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFit()
+                }
             }
             HStack {
                 VStack(alignment: .leading) {
