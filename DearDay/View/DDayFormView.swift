@@ -7,12 +7,13 @@
 
 import SwiftUI
 import PhotosUI
+import RealmSwift
 
 /// 디데이 추가·수정 화면이 함께 쓰는 입력 폼. 두 화면은 처음 값과 저장 동작만 다르다.
 struct DDayFormView: View {
     enum Mode {
-        /// 새 디데이 추가
-        case add(type: DDayType)
+        /// 새 디데이 추가 — 폴더 화면에서 추가하면 그 폴더가 미리 선택된다.
+        case add(type: DDayType, folderID: String?)
         /// 기존 디데이 수정
         case edit(DDayItem)
     }
@@ -27,6 +28,7 @@ struct DDayFormView: View {
     @State private var startFromDayOne: Bool
     @State private var isRepeatOn: Bool
     @State private var repeatType: RepeatType
+    @State private var folderID: String?
 
     @State private var selectedItem: PhotosPickerItem?
     @State private var selectedImage: UIImage?
@@ -43,7 +45,7 @@ struct DDayFormView: View {
         self.mode = mode
         self.viewModel = viewModel
         switch mode {
-        case .add(let type):
+        case .add(let type, let folderID):
             _type = State(initialValue: type)
             _title = State(initialValue: "")
             _selectedDate = State(initialValue: Date())
@@ -51,6 +53,7 @@ struct DDayFormView: View {
             _startFromDayOne = State(initialValue: false)
             _isRepeatOn = State(initialValue: false)
             _repeatType = State(initialValue: .none)
+            _folderID = State(initialValue: folderID)
         case .edit(let item):
             _type = State(initialValue: item.type)
             _title = State(initialValue: item.title)
@@ -59,6 +62,7 @@ struct DDayFormView: View {
             _startFromDayOne = State(initialValue: item.startFromDayOne)
             _isRepeatOn = State(initialValue: item.repeatType != .none)
             _repeatType = State(initialValue: item.repeatType)
+            _folderID = State(initialValue: item.folderID)
             let image = viewModel.dDayImage[item.pk] ?? nil
             _selectedImage = State(initialValue: image)
             _editedImage = State(initialValue: image)
@@ -74,6 +78,8 @@ struct DDayFormView: View {
         NavigationStack {
             Form {
                 titleSection
+                    .listRowBackground(Color.ds(.surface))
+                folderSection
                     .listRowBackground(Color.ds(.surface))
                 dateSection
                 optionSection
@@ -133,6 +139,13 @@ private extension DDayFormView {
             TextField("제목을 입력하세요", text: $title)
                 .multilineTextAlignment(.center)
                 .focused($isTitleFieldFocused)
+        }
+    }
+
+    // MARK: - 폴더 섹션
+    var folderSection: some View {
+        Section {
+            FolderPickerRow(folderID: $folderID, viewModel: viewModel)
         }
     }
 
@@ -246,7 +259,8 @@ private extension DDayFormView {
             convertedSolarDateFromLunar: viewModel.solarDate,
             startFromDayOne: startFromDayOne,
             isRepeatOn: isRepeatOn,
-            repeatType: repeatType
+            repeatType: repeatType,
+            folderID: folderID.flatMap { try? ObjectId(string: $0) }
         )
 
         switch mode {
@@ -273,9 +287,10 @@ private extension DDayFormView {
 struct AddDDayView: View {
     @EnvironmentObject var viewModel: DDayViewModel
     var type: DDayType = .dDay
+    var folderID: String? = nil
 
     var body: some View {
-        DDayFormView(mode: .add(type: type), viewModel: viewModel)
+        DDayFormView(mode: .add(type: type, folderID: folderID), viewModel: viewModel)
     }
 }
 

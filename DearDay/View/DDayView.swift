@@ -13,16 +13,39 @@ struct DDayView: View {
     @State private var isPresentedSelectDDayTypeAlertView: Bool = false
     @State private var navigateToAddDDayView: Bool = false
     @State private var selectedDDayType: DDayType = .dDay
+    @State private var selectedTab: MainTab = .dDay
+    @State private var isPresentedAddFolder = false
+    @Namespace private var tabIndicator
+
+    /// 메인 화면 상단 탭
+    enum MainTab: String, CaseIterable {
+        case dDay = "디데이"
+        case folder = "폴더"
+    }
     
     var body: some View {
         NavigationStack {
             ZStack {
-                if viewModel.dDayItems.isEmpty {
-                    DDayEmptyView()
-                } else {
-                    DDayListView()
-                    .listStyle(.grouped)
+                VStack(spacing: 0) {
+                    MainTabBar()
+
+                    TabView(selection: $selectedTab) {
+                        Group {
+                            if !viewModel.dDayItems.isEmpty {
+                                DDayListView()
+                                    .listStyle(.grouped)
+                            } else {
+                                DDayEmptyView()
+                            }
+                        }
+                        .tag(MainTab.dDay)
+
+                        FolderListView(viewModel: viewModel) { isPresentedAddFolder = true }
+                            .tag(MainTab.folder)
+                    }
+                    .tabViewStyle(.page(indexDisplayMode: .never))
                 }
+                .dsBackground(.groupedBackground)
                 
                 if isPresentedSelectDDayTypeAlertView {
                     SelectDDayTypeAlertView(
@@ -40,12 +63,51 @@ struct DDayView: View {
             .toolbar { 
                 ToolbarContent()
             }
+            .sheet(isPresented: $isPresentedAddFolder) {
+                FolderEditorView(mode: .add) { name in
+                    viewModel.addFolder(name: name)
+                }
+            }
         }
         .dsTint(.textSecondary)
     }
 }
 
 private extension DDayView {
+    /// 디데이 / 폴더 탭. 선택된 탭 아래에 밑줄이 따라 움직인다.
+    func MainTabBar() -> some View {
+        HStack(spacing: 24) {
+            ForEach(MainTab.allCases, id: \.self) { tab in
+                let isSelected = selectedTab == tab
+                Button {
+                    withAnimation(.easeInOut(duration: 0.2)) { selectedTab = tab }
+                } label: {
+                    VStack(spacing: 6) {
+                        Text(tab.rawValue)
+                            .dsFont(isSelected ? .calloutBold : .callout)
+                            .dsForeground(isSelected ? .textPrimary : .textTertiary)
+                        ZStack {
+                            Capsule().fill(Color.clear).frame(height: 2)
+                            if isSelected {
+                                Capsule()
+                                    .fill(Color.ds(.textPrimary))
+                                    .frame(height: 2)
+                                    .matchedGeometryEffect(id: "tabIndicator", in: tabIndicator)
+                            }
+                        }
+                    }
+                    .fixedSize(horizontal: true, vertical: false)
+                }
+                .buttonStyle(.plain)
+            }
+            Spacer()
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 4)
+        .padding(.bottom, 8)
+        .dsBackground(.groupedBackground)
+    }
+
     @ViewBuilder
     func DDayEmptyView() -> some View {
         VStack(spacing: 10) {
@@ -72,6 +134,7 @@ private extension DDayView {
                                 DDayCardView(dDayItem: dDayItem, dDayText: viewModel.dDayText[dDayItem.pk] ?? "")
                             }
                             .listRowBackground(Color.ds(.surface))
+                            .contextMenu { MoveToFolderMenu(dDayItem: dDayItem, viewModel: viewModel) }
                         }
                     }
                 }
@@ -81,6 +144,7 @@ private extension DDayView {
                         DDayCardView(dDayItem: dDayItem, dDayText: viewModel.dDayText[dDayItem.pk] ?? "")
                     }
                     .listRowBackground(Color.ds(.surface))
+                    .contextMenu { MoveToFolderMenu(dDayItem: dDayItem, viewModel: viewModel) }
                 }
             }
         }
@@ -104,10 +168,15 @@ private extension DDayView {
                 .fixedSize()
         }
         ToolbarItem(placement: .topBarTrailing) {
+            // 디데이 탭에서는 디데이 추가, 폴더 탭에서는 폴더 추가
             Button {
-                isPresentedSelectDDayTypeAlertView.toggle()
+                if selectedTab == .folder {
+                    isPresentedAddFolder = true
+                } else {
+                    isPresentedSelectDDayTypeAlertView.toggle()
+                }
             } label: {
-                Image(systemName: "plus")
+                Image(systemName: selectedTab == .folder ? "folder.badge.plus" : "plus")
                     .dsForeground(.textSecondary)
             }
         }

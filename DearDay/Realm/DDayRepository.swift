@@ -45,6 +45,7 @@ final class DDayRepository: DDayRepositoryProtocol {
                 originalItem.startFromDayOne = updatedItem.startFromDayOne
                 originalItem.isRepeatOn = updatedItem.isRepeatOn
                 originalItem.repeatType = updatedItem.repeatType
+                originalItem.folderID = updatedItem.folderID
 
             }
         } catch {
@@ -64,6 +65,61 @@ final class DDayRepository: DDayRepositoryProtocol {
             }
         } catch {
             print("Realm 삭제 중 오류 발생: \(error)")
+        }
+    }
+
+    func moveItem(pk: ObjectId, toFolder folderID: ObjectId?) {
+        guard let item = realm.object(ofType: DDay.self, forPrimaryKey: pk) else { return }
+        do {
+            try realm.write {
+                item.folderID = folderID
+            }
+        } catch {
+            print(error)
+        }
+    }
+
+    // MARK: - 폴더
+
+    func fetchFolders() -> [DDayFolder] {
+        let realm = try! Realm()
+        return Array(realm.objects(DDayFolder.self).sorted(byKeyPath: "createdAt"))
+    }
+
+    @discardableResult
+    func createFolder(name: String) -> DDayFolder {
+        let folder = DDayFolder(name: name)
+        do {
+            try realm.write {
+                realm.add(folder)
+            }
+        } catch {
+            print(error)
+        }
+        return folder
+    }
+
+    func renameFolder(pk: ObjectId, name: String) {
+        guard let folder = realm.object(ofType: DDayFolder.self, forPrimaryKey: pk) else { return }
+        do {
+            try realm.write {
+                folder.name = name
+            }
+        } catch {
+            print(error)
+        }
+    }
+
+    /// 폴더를 지운다. 안에 있던 디데이는 지우지 않고 폴더 없음으로 옮긴다.
+    func deleteFolder(pk: ObjectId) {
+        guard let folder = realm.object(ofType: DDayFolder.self, forPrimaryKey: pk) else { return }
+        do {
+            try realm.write {
+                realm.objects(DDay.self).where { $0.folderID == pk }.forEach { $0.folderID = nil }
+                realm.delete(folder)
+            }
+        } catch {
+            print("Realm 폴더 삭제 중 오류 발생: \(error)")
         }
     }
 }

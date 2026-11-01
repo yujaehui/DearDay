@@ -27,8 +27,9 @@ enum SortOption: String, CaseIterable, Identifiable {
 final class DDayViewModel: ObservableObject {
     private let logger = OSLog(subsystem: "com.dearday.debug", category: "async/await")
     
-    // MARK: - Published Properties
+    // MARK: - 퍼블리시 프로퍼티
     @Published var dDayItems: [DDayItem] = []
+    @Published private(set) var folders: [DDayFolderItem] = []
     @Published var dDayImage: [String: UIImage?] = [:]
     @Published var dDayText: [String: String] = [:]
     @Published var solarDate: Date?
@@ -48,11 +49,11 @@ final class DDayViewModel: ObservableObject {
     @Published private(set) var sortedAndGroupedDDayItems: [(key: DDayType, value: [DDayItem])] = []
     @Published private(set) var sortedDDayItems: [DDayItem] = []
     
-    // MARK: - Private Properties
+    // MARK: - 프라이빗 프로퍼티
     private let repository: DDayRepositoryProtocol
     private let apiService: APIServiceProtocol
     
-    // MARK: - Initialization
+    // MARK: - 초기화
     init(repository: DDayRepositoryProtocol, apiService: APIServiceProtocol) {
         self.repository = repository
         self.apiService = apiService
@@ -61,7 +62,7 @@ final class DDayViewModel: ObservableObject {
         self.fetchDDay()
     }
     
-    // MARK: - Public Methods
+    // MARK: - 퍼블릭 메서드
     func updateLunarDate(lunarDate: Date) {
         Task {
             let response = await apiService.fetchSolarDate(lunarDate: lunarDate)
@@ -75,6 +76,7 @@ final class DDayViewModel: ObservableObject {
         
         let dDays = repository.fetchItem()
         dDayItems = dDays.map { DDayItem(from: $0) }
+        folders = repository.fetchFolders().map { DDayFolderItem(from: $0) }
         
         DDayAppGroupStorage.save(dDayItems)
         
@@ -123,6 +125,7 @@ final class DDayViewModel: ObservableObject {
         fetchDDay()
     }
     
+    /// 메인 디데이 탭 목록 — 폴더와 관계없이 모든 디데이를 보여준다.
     func updateSortedAndGroupedDDays() {
         if isGrouped {
             sortedAndGroupedDDayItems = groupAndSortDDays(dDayItems, by: selectedSortOption)
@@ -130,8 +133,47 @@ final class DDayViewModel: ObservableObject {
             sortedDDayItems = sortDDays(dDayItems, by: selectedSortOption)
         }
     }
+
+    // MARK: - 폴더
+
+    /// 폴더 안의 디데이 (현재 정렬 기준 적용)
+    func dDayItems(inFolder folderID: String) -> [DDayItem] {
+        sortDDays(dDayItems.filter { $0.folderID == folderID }, by: selectedSortOption)
+    }
+
+    func dDayCount(inFolder folderID: String) -> Int {
+        dDayItems.filter { $0.folderID == folderID }.count
+    }
+
+    /// 새 폴더를 만들고 그 폴더의 id를 돌려준다.
+    @discardableResult
+    func addFolder(name: String) -> String {
+        let folder = repository.createFolder(name: name)
+        folders = repository.fetchFolders().map { DDayFolderItem(from: $0) }
+        return folder.pk.stringValue
+    }
+
+    func renameFolder(_ folderID: String, to name: String) {
+        guard let pk = try? ObjectId(string: folderID) else { return }
+        repository.renameFolder(pk: pk, name: name)
+        folders = repository.fetchFolders().map { DDayFolderItem(from: $0) }
+    }
+
+    /// 폴더를 지운다. 안의 디데이는 지우지 않고 폴더 없음으로 돌아간다.
+    func deleteFolder(_ folderID: String) {
+        guard let pk = try? ObjectId(string: folderID) else { return }
+        repository.deleteFolder(pk: pk)
+        fetchDDay()
+    }
+
+    /// 디데이를 다른 폴더로 옮긴다 (`nil`이면 폴더에서 뺀다).
+    func moveDDay(_ dDayItem: DDayItem, toFolder folderID: String?) {
+        guard let pk = try? ObjectId(string: dDayItem.pk) else { return }
+        repository.moveItem(pk: pk, toFolder: folderID.flatMap { try? ObjectId(string: $0) })
+        fetchDDay()
+    }
     
-    // MARK: - Private Methods
+    // MARK: - 프라이빗 메서드
     private func fetchAllDDayData() async {
         os_signpost(.begin, log: logger, name: "fetchAllDDayData")
         await withTaskGroup(of: Void.self) { group in

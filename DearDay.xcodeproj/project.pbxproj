@@ -12,6 +12,9 @@
 		D0E1F2A3B4C5D6E7F8A90001 /* KMU80SungkokSerif.otf in Resources */ = {isa = PBXBuildFile; fileRef = D0E1F2A3B4C5D6E7F8A90002 /* KMU80SungkokSerif.otf */; };
 		B0C1D2E3F4A5B6C7D8E90005 /* MrDafoe-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B0C1D2E3F4A5B6C7D8E90006 /* MrDafoe-Regular.ttf */; };
 		B0C1D2E3F4A5B6C7D8E90003 /* GreatVibes-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B0C1D2E3F4A5B6C7D8E90004 /* GreatVibes-Regular.ttf */; };
+		A9F0C0DE0000000000000001 /* FolderEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9F0C0DE0000000000000002 /* FolderEditorView.swift */; };
+		A9F0C0DE0000000000000003 /* FolderListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9F0C0DE0000000000000004 /* FolderListView.swift */; };
+		A9F0C0DE0000000000000005 /* FolderDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9F0C0DE0000000000000006 /* FolderDetailView.swift */; };
 		E7C0A1B2C3D4E5F600000002 /* Color+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7C0A1B2C3D4E5F600000001 /* Color+Extension.swift */; };
 		E7C0A1B2C3D4E5F600000003 /* Color+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7C0A1B2C3D4E5F600000001 /* Color+Extension.swift */; };
 		E7C0A1B2C3D4E5F600000004 /* Color+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7C0A1B2C3D4E5F600000001 /* Color+Extension.swift */; };
@@ -202,6 +205,9 @@
 		D0E1F2A3B4C5D6E7F8A90002 /* KMU80SungkokSerif.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "KMU80SungkokSerif.otf"; sourceTree = "<group>"; };
 		B0C1D2E3F4A5B6C7D8E90006 /* MrDafoe-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "MrDafoe-Regular.ttf"; sourceTree = "<group>"; };
 		B0C1D2E3F4A5B6C7D8E90004 /* GreatVibes-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "GreatVibes-Regular.ttf"; sourceTree = "<group>"; };
+		A9F0C0DE0000000000000002 /* FolderEditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FolderEditorView.swift"; sourceTree = "<group>"; };
+		A9F0C0DE0000000000000004 /* FolderListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FolderListView.swift"; sourceTree = "<group>"; };
+		A9F0C0DE0000000000000006 /* FolderDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "FolderDetailView.swift"; sourceTree = "<group>"; };
 		E7C0A1B2C3D4E5F600000001 /* Color+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Extension.swift"; sourceTree = "<group>"; };
 		D5A1C0DE5E57E40000000002 /* DSColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DSColor.swift"; sourceTree = "<group>"; };
 		D5A1C0DE5E57E40000000003 /* DSFont.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DSFont.swift"; sourceTree = "<group>"; };
@@ -326,6 +332,16 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		A9F0C0DE0000000000000100 /* Folder */ = {
+			isa = PBXGroup;
+			children = (
+				A9F0C0DE0000000000000002 /* FolderEditorView.swift */,
+				A9F0C0DE0000000000000004 /* FolderListView.swift */,
+				A9F0C0DE0000000000000006 /* FolderDetailView.swift */,
+			);
+			path = Folder;
+			sourceTree = "<group>";
+		};
 		093160CF2CF6E6650074CDB7 /* DearDayListWidget */ = {
 			isa = PBXGroup;
 			children = (
@@ -508,6 +524,7 @@
 			isa = PBXGroup;
 			children = (
 				B7C8D9E0F1A2B3C4D5E60002 /* DDayFormView.swift */,
+				A9F0C0DE0000000000000100 /* Folder */,
 				09F38C892CBCE80900F824D7 /* DDayView.swift */,
 				09F38C8B2CBCEA7F00F824D7 /* DDayCardView.swift */,
 				09F38C8D2CBCEFC000F824D7 /* DDayDetailView.swift */,
@@ -863,6 +880,9 @@
 			files = (
 				B7C8D9E0F1A2B3C4D5E60003 /* UIImage+Extension.swift in Sources */,
 				B7C8D9E0F1A2B3C4D5E60001 /* DDayFormView.swift in Sources */,
+				A9F0C0DE0000000000000001 /* FolderEditorView.swift in Sources */,
+				A9F0C0DE0000000000000003 /* FolderListView.swift in Sources */,
+				A9F0C0DE0000000000000005 /* FolderDetailView.swift in Sources */,
 				E7C0A1B2C3D4E5F600000002 /* Color+Extension.swift in Sources */,
 				D5A1C0DE5E57E4000000000A /* DSColor.swift in Sources */,
 				D5A1C0DE5E57E4000000000E /* DSFont.swift in Sources */,
