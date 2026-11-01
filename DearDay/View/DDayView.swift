@@ -15,6 +15,7 @@ struct DDayView: View {
     @State private var selectedDDayType: DDayType = .dDay
     @State private var selectedTab: MainTab = .dDay
     @State private var isPresentedAddFolder = false
+    @State private var isPresentedFontLicense = false
     @Namespace private var tabIndicator
 
     /// 메인 화면 상단 탭
@@ -67,6 +68,9 @@ struct DDayView: View {
                 FolderEditorView(mode: .add) { name in
                     viewModel.addFolder(name: name)
                 }
+            }
+            .sheet(isPresented: $isPresentedFontLicense) {
+                FontLicenseView()
             }
         }
         .dsTint(.textSecondary)
@@ -199,6 +203,13 @@ private extension DDayView {
             }
             Toggle(isOn: $viewModel.isGrouped) {
                 Label("그룹화", systemImage: "rectangle.grid.1x2")
+            }
+            Section {
+                Button {
+                    isPresentedFontLicense = true
+                } label: {
+                    Label("폰트 라이선스", systemImage: "textformat")
+                }
             }
         } label: {
             Image(systemName: "ellipsis")

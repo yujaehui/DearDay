@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B7C8D9E0F1A2B3C4D5E60005 /* FontLicenseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C8D9E0F1A2B3C4D5E60006 /* FontLicenseView.swift */; };
 		B7C8D9E0F1A2B3C4D5E60003 /* UIImage+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C8D9E0F1A2B3C4D5E60004 /* UIImage+Extension.swift */; };
 		B7C8D9E0F1A2B3C4D5E60001 /* DDayFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7C8D9E0F1A2B3C4D5E60002 /* DDayFormView.swift */; };
 		A1B2C3D4E5F6A7B8C9D00001 /* SharePhotoEditState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6A7B8C9D00002 /* SharePhotoEditState.swift */; };
@@ -219,6 +220,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		B7C8D9E0F1A2B3C4D5E60006 /* FontLicenseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FontLicenseView.swift; sourceTree = "<group>"; };
 		B7C8D9E0F1A2B3C4D5E60004 /* UIImage+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+Extension.swift"; sourceTree = "<group>"; };
 		B7C8D9E0F1A2B3C4D5E60002 /* DDayFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DDayFormView.swift; sourceTree = "<group>"; };
 		A1B2C3D4E5F6A7B8C9D00002 /* SharePhotoEditState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SharePhotoEditState.swift"; sourceTree = "<group>"; };
@@ -560,6 +562,7 @@
 		09F38C9B2CBE4C4400F824D7 /* View */ = {
 			isa = PBXGroup;
 			children = (
+				B7C8D9E0F1A2B3C4D5E60006 /* FontLicenseView.swift */,
 				B7C8D9E0F1A2B3C4D5E60002 /* DDayFormView.swift */,
 				A9F0C0DE0000000000000100 /* Folder */,
 				3416C29B1130DD04F6DDE339 /* ShareTemplates */,
@@ -943,6 +946,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B7C8D9E0F1A2B3C4D5E60005 /* FontLicenseView.swift in Sources */,
 				B7C8D9E0F1A2B3C4D5E60003 /* UIImage+Extension.swift in Sources */,
 				B7C8D9E0F1A2B3C4D5E60001 /* DDayFormView.swift in Sources */,
 				A1B2C3D4E5F6A7B8C9D00001 /* SharePhotoEditState.swift in Sources */,
