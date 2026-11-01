@@ -145,15 +145,19 @@ final class NotificationManager {
             
             let notificationDate = dDay.convertedSolarDateFromLunar ?? dDay.date
             let yearsSinceStart = calendar.dateComponents([.year], from: notificationDate, to: now).year ?? 0
-            
+            // 이미 지난 햇수가 아니라 다가올 기념일을 알린다. 예전에는 지난 햇수(N)를 제목에 쓰면서
+            // 월/일만으로 다음 날짜에 울려서, N+1주년 당일에 "N주년" 알림이 왔다.
+            let nextAnniversary = yearsSinceStart + 1
+
             let content = makeNotificationContent(
-                title: "\(dDay.title), \(yearsSinceStart)주년입니다!",
+                title: "\(dDay.title), \(nextAnniversary)주년입니다!",
                 body: "오늘을 기념하며, 소중한 하루를 보내세요!"
             )
-            
-            if let nextDate = calendar.date(byAdding: .year, value: yearsSinceStart, to: notificationDate) {
-                
-                var triggerDate = calendar.dateComponents([.month, .day], from: nextDate)
+
+            if let nextDate = calendar.date(byAdding: .year, value: nextAnniversary, to: notificationDate) {
+
+                // 연도까지 지정해 정확히 그 기념일에만 울리게 한다.
+                var triggerDate = calendar.dateComponents([.year, .month, .day], from: nextDate)
                 triggerDate.hour = 0
                 triggerDate.minute = 0
                 
@@ -177,7 +181,7 @@ final class NotificationManager {
         UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: identifiers)
     }
     
-    // MARK: - Private Methods
+    // MARK: - 프라이빗 메서드
     private func logPendingNotifications() {
         UNUserNotificationCenter.current().getPendingNotificationRequests { requests in
             print("현재 등록된 알림 개수: \(requests.count)")
