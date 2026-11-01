@@ -1,50 +1,95 @@
 //
-//  AddDDayView.swift
+//  DDayFormView.swift
 //  DearDay
 //
-//  Created by Jaehui Yu on 10/30/24.
+//  Created by Jaehui Yu on 10/5/26.
 //
 
 import SwiftUI
 import PhotosUI
 
-struct AddDDayView: View {
-    @EnvironmentObject var viewModel: DDayViewModel
-    
-    @State var type: DDayType = .dDay
-    @State var title: String = ""
-    @State var selectedDate = Date()
-    @State var isLunarDate: Bool = false
-    @State var startFromDayOne: Bool = false
-    @State var isRepeatOn: Bool = false
-    @State var repeatType: RepeatType = .none
-    
+/// 디데이 추가·수정 화면이 함께 쓰는 입력 폼. 두 화면은 처음 값과 저장 동작만 다르다.
+struct DDayFormView: View {
+    enum Mode {
+        /// 새 디데이 추가
+        case add(type: DDayType)
+        /// 기존 디데이 수정
+        case edit(DDayItem)
+    }
+
+    let mode: Mode
+    @ObservedObject var viewModel: DDayViewModel
+
+    @State private var type: DDayType
+    @State private var title: String
+    @State private var selectedDate: Date
+    @State private var isLunarDate: Bool
+    @State private var startFromDayOne: Bool
+    @State private var isRepeatOn: Bool
+    @State private var repeatType: RepeatType
+
     @State private var selectedItem: PhotosPickerItem?
     @State private var selectedImage: UIImage?
     @State private var editedImage: UIImage?
-    
+
     @State private var isPresentedImageEditorView = false
     @State private var isPresentedErrorAlert = false
     @State private var alertMessage = ""
-    
+
     @Environment(\.dismiss) private var dismiss
     @FocusState private var isTitleFieldFocused: Bool
-    
+
+    init(mode: Mode, viewModel: DDayViewModel) {
+        self.mode = mode
+        self.viewModel = viewModel
+        switch mode {
+        case .add(let type):
+            _type = State(initialValue: type)
+            _title = State(initialValue: "")
+            _selectedDate = State(initialValue: Date())
+            _isLunarDate = State(initialValue: false)
+            _startFromDayOne = State(initialValue: false)
+            _isRepeatOn = State(initialValue: false)
+            _repeatType = State(initialValue: .none)
+        case .edit(let item):
+            _type = State(initialValue: item.type)
+            _title = State(initialValue: item.title)
+            _selectedDate = State(initialValue: item.date)
+            _isLunarDate = State(initialValue: item.isLunarDate)
+            _startFromDayOne = State(initialValue: item.startFromDayOne)
+            _isRepeatOn = State(initialValue: item.repeatType != .none)
+            _repeatType = State(initialValue: item.repeatType)
+            let image = viewModel.dDayImage[item.pk] ?? nil
+            _selectedImage = State(initialValue: image)
+            _editedImage = State(initialValue: image)
+        }
+    }
+
+    private var isEditing: Bool {
+        if case .edit = mode { return true }
+        return false
+    }
+
     var body: some View {
         NavigationStack {
             Form {
                 titleSection
+                    .listRowBackground(Color.ds(.surface))
                 dateSection
-                optionsSection
+                optionSection
+                    .listRowBackground(Color.ds(.surface))
                 imageSection
+                    .listRowBackground(Color.ds(.surface))
             }
+            .scrollContentBackground(.hidden)
+            .dsBackground(.groupedBackground)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        validateAndAddDDay()
+                        validateAndSave()
                     } label: {
-                        Text("추가")
-                            .foregroundStyle(.secondary)
+                        Text(isEditing ? "수정" : "추가")
+                            .dsForeground(.textSecondary)
                     }
                 }
             }
@@ -65,18 +110,24 @@ struct AddDDayView: View {
             .alert(isPresented: $isPresentedErrorAlert) {
                 Alert(title: Text("오류"), message: Text(alertMessage), dismissButton: .default(Text("확인")))
             }
+            .task {
+                // 수정 화면은 음력 날짜의 양력 변환 결과를 다시 받아 둔다.
+                if isEditing, isLunarDate {
+                    viewModel.updateLunarDate(lunarDate: selectedDate)
+                }
+            }
             .onChange(of: selectedItem) { newItem in
                 Task {
                     await loadImage(from: newItem)
                 }
             }
-            .background(.background)
+            .dsBackground(.background)
         }
     }
 }
 
-private extension AddDDayView {
-    // MARK: - Title Section
+private extension DDayFormView {
+    // MARK: - 제목 섹션
     var titleSection: some View {
         Section {
             TextField("제목을 입력하세요", text: $title)
@@ -84,21 +135,21 @@ private extension AddDDayView {
                 .focused($isTitleFieldFocused)
         }
     }
-    
-    // MARK: - Date Section
+
+    // MARK: - 날짜 섹션
     var dateSection: some View {
         Section {
             Text("\(DateFormatterManager.shared.formatDate(selectedDate))\(isLunarDate ? " (음력)" : "")")
                 .asFormDate()
-            
+
             if isLunarDate, let solarDate = viewModel.solarDate {
-                Text("\(DateFormatterManager.shared.formatDate(solarDate))\(" (양력)")")
+                Text("\(DateFormatterManager.shared.formatDate(solarDate)) (양력)")
                     .asFormConvertedDate()
             } else if isLunarDate, let errorMessage = viewModel.errorMessage {
                 Text(errorMessage)
                     .asFormConvertedDate()
             }
-            
+
             DatePicker("", selection: $selectedDate, displayedComponents: .date)
                 .datePickerStyle(.wheel)
                 .labelsHidden()
@@ -111,9 +162,9 @@ private extension AddDDayView {
         .listRowSeparatorTint(.clear)
         .listRowBackground(Color.clear)
     }
-    
-    // MARK: - Options Section
-    var optionsSection: some View {
+
+    // MARK: - 옵션 섹션
+    var optionSection: some View {
         Section {
             Toggle("음력", isOn: $isLunarDate)
                 .onChange(of: isLunarDate) { newValue in
@@ -123,14 +174,14 @@ private extension AddDDayView {
                         viewModel.solarDate = nil
                     }
                 }
-            
+
             if type == .dDay {
                 Toggle("반복", isOn: $isRepeatOn)
                     .onChange(of: isRepeatOn) { newValue in
                         repeatType = newValue ? .year : .none
                     }
             }
-            
+
             if isRepeatOn {
                 Picker("반복 조건", selection: $repeatType) {
                     Text("매년").tag(RepeatType.year)
@@ -139,8 +190,8 @@ private extension AddDDayView {
             }
         }
     }
-    
-    // MARK: - Image Section
+
+    // MARK: - 이미지 섹션
     var imageSection: some View {
         Section {
             PhotosPicker(selection: $selectedItem, matching: .images, photoLibrary: .shared()) {
@@ -148,45 +199,45 @@ private extension AddDDayView {
                     Text("이미지 선택")
                     Spacer()
                     Image(systemName: "plus")
-                        .font(.title3)
+                        .dsFont(.title3)
                 }
-                .foregroundStyle(.primary)
+                .dsForeground(.textPrimary)
             }
-            
-            if editedImage != nil {
-                Image(uiImage: editedImage!)
+
+            if let editedImage {
+                Image(uiImage: editedImage)
                     .resizable()
                     .scaledToFit()
-                
-                Button(action: {
-                    editedImage = nil // 이미지 삭제
-                }) {
+
+                Button {
+                    self.editedImage = nil
+                } label: {
                     HStack {
                         Image(systemName: "trash")
                         Text("이미지 삭제")
                     }
-                    .foregroundStyle(.red)
+                    .dsForeground(.destructive)
                     .frame(maxWidth: .infinity)
                 }
             }
         }
     }
-    
-    // MARK: - Validation and Add D-Day
-    func validateAndAddDDay() {
+
+    // MARK: - 유효성 검사 및 저장
+    func validateAndSave() {
         if title.isEmpty {
             alertMessage = "제목을 입력하세요."
             isPresentedErrorAlert = true
             return
         }
-        
+
         if isLunarDate && viewModel.solarDate == nil,
            let errorMessage = viewModel.errorMessage {
             alertMessage = errorMessage
             isPresentedErrorAlert = true
             return
         }
-        
+
         let dDay = DDay(
             type: type,
             title: title,
@@ -197,45 +248,43 @@ private extension AddDDayView {
             isRepeatOn: isRepeatOn,
             repeatType: repeatType
         )
-        
-        viewModel.addDDay(dDay: dDay, image: editedImage)
+
+        switch mode {
+        case .add:
+            viewModel.addDDay(dDay: dDay, image: editedImage)
+        case .edit(let item):
+            viewModel.editDDay(dDayItem: item, updatedDDay: dDay, image: editedImage)
+        }
         dismiss()
     }
-    
-    // MARK: - Load Image
-    private func loadImage(from item: PhotosPickerItem?) async {
-        guard let item = item else { return }
-        
-        do {
-            if let data = try await item.loadTransferable(type: Data.self) {
-                selectedImage = downsampleImage(data: data)
-                if selectedImage != nil {
-                    isPresentedImageEditorView = true
-                }
-            }
-        } catch {
-            print("error: \(error)")
+
+    // MARK: - 이미지 불러오기
+    func loadImage(from item: PhotosPickerItem?) async {
+        guard let item else { return }
+        selectedImage = await item.loadDownsampledImage()
+        if selectedImage != nil {
+            isPresentedImageEditorView = true
         }
-        
         selectedItem = nil
     }
-    
-    private func downsampleImage(data: Data,
-                                 to size: CGSize = UIScreen.main.bounds.size,
-                                 scale: CGFloat = UIScreen.main.scale) -> UIImage? {
-        let imageSourceOptions = [kCGImageSourceShouldCache: false] as CFDictionary
-        guard let imageSource = CGImageSourceCreateWithData(data as CFData, imageSourceOptions) else { return nil }
-        
-        let maxDimensionInPixels = max(size.width, size.height) * scale
-        let downsampleOptions = [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceShouldCacheImmediately: true,
-            kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceThumbnailMaxPixelSize: maxDimensionInPixels
-        ] as CFDictionary
-        
-        guard let downsampledImage = CGImageSourceCreateThumbnailAtIndex(imageSource, 0, downsampleOptions) else { return nil }
-        
-        return UIImage(cgImage: downsampledImage)
+}
+
+/// 새 디데이 추가 화면
+struct AddDDayView: View {
+    @EnvironmentObject var viewModel: DDayViewModel
+    var type: DDayType = .dDay
+
+    var body: some View {
+        DDayFormView(mode: .add(type: type), viewModel: viewModel)
+    }
+}
+
+/// 디데이 수정 화면
+struct EditDDayView: View {
+    let dDayItem: DDayItem
+    @ObservedObject var viewModel: DDayViewModel
+
+    var body: some View {
+        DDayFormView(mode: .edit(dDayItem), viewModel: viewModel)
     }
 }
