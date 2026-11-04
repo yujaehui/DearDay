@@ -7,8 +7,8 @@
 
 import UIKit
 
-#if DEBUG
-/// Xcode 프리뷰와 디버그용 템플릿 내보내기에 쓰는 샘플 데이터. 릴리스 빌드에는 포함되지 않는다.
+/// Xcode 프리뷰와 디버그용 템플릿 내보내기에 쓰는 샘플 데이터.
+/// `#Preview`는 릴리스(아카이브) 빌드에서도 컴파일되므로 `#if DEBUG`로 감싸면 안 된다.
 extension DDayItem {
     static var preview: DDayItem {
         let dDay = DDay(
@@ -38,4 +38,3 @@ enum ShareTemplatePreviewFixture {
         }
     }
 }
-#endif
