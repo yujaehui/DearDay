@@ -8,45 +8,44 @@
 import SwiftUI
 import RealmSwift
 
+/// 상세 화면 카드. 1.2.x와 똑같이 보이도록 디자인 시스템 대신 그때의 시스템 글꼴·색을 쓴다
+/// (공유 템플릿 00도 이 카드를 그대로 캡처한다).
 struct DDayImageCardView: View {
     var dDayItem: DDayItem
     var dDayText: String
     var dDayImage: UIImage?
-    /// 공유 시트 사진 편집기에서 설정한 확대/위치 (공유 템플릿 00 전용). `nil`이면(상세 화면)
-    /// 사진을 원래대로 보여준다.
-    var photoAdjustment: PhotoAdjustment? = nil
-    var photoGrayscale = false
     
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
             Text(dDayItem.title)
-                .asMainTitle()
+                .foregroundStyle(.secondary)
+                .font(.title3)
+                .lineLimit(1)
             if let image = dDayImage {
-                if let photoAdjustment {
-                    FlexibleAdjustedPhoto(image: image, adjustment: photoAdjustment, grayscale: photoGrayscale)
-                        .shareSlotTappable(0)
-                } else {
-                    Image(uiImage: image)
-                        .resizable()
-                        .scaledToFit()
-                }
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
             }
             HStack {
                 VStack(alignment: .leading) {
                     Text("\(DateFormatterManager.shared.formatDate(dDayItem.date))\(dDayItem.isLunarDate ? " (음력)" : "")")
-                        .asMainDate()
+                        .foregroundStyle(.secondary.opacity(0.8))
+                        .font(.callout)
                     if dDayItem.repeatType != .none {
                         Text("[\(dDayItem.repeatType.rawValue) 반복]")
-                        .asMainRepeatType()
+                        .foregroundStyle(.secondary.opacity(0.8))
+                        .font(.caption)
                     }
                 }
                 Spacer()
                 if isErrorMessage(dDayText) {
                     Text(dDayText)
-                        .asMainErrorText()
+                        .foregroundStyle(.red)
+                        .font(.callout)
                 } else {
                     Text(dDayText)
-                        .asMainDDayText()
+                        .foregroundStyle(.secondary)
+                        .font(.largeTitle)
                 }
             }
         }

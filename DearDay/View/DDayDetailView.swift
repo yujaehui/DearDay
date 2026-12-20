@@ -79,7 +79,9 @@ private extension DDayDetailView {
                     isPresentedAnniversaryView.toggle()
                 } label: {
                     Text("기념일 보기")
-                        .dsForeground(.textSecondary)
+                        // 앱 전체 기본 글꼴(Pretendard) 대신 1.2.x와 같은 시스템 글꼴
+                        .font(.body)
+                        .foregroundStyle(.secondary)
                 }
             }
         }
@@ -138,7 +140,7 @@ private extension DDayDetailView {
             }
         } label: {
             Image(systemName: "ellipsis")
-                .dsForeground(.textSecondary)
+                .foregroundStyle(.secondary)
                 .rotationEffect(.degrees(90))
         }
     }
