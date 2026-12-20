@@ -14,7 +14,6 @@ struct DDayDetailView: View {
     
     @State private var isPresentedAnniversaryView: Bool = false
     @State private var isPresentedEditDDayView: Bool = false
-    @State private var isPresentedShareTemplateSheet: Bool = false
     @State private var isPresentedDeleteAlert = false
     @State private var isPresentedErrorAlert = false
     @State private var alertTitle = "오류"
@@ -38,20 +37,6 @@ struct DDayDetailView: View {
             }
             .sheet(isPresented: $isPresentedEditDDayView) {
                 EditDDayView(dDayItem: dDayItem, viewModel: viewModel)
-            }
-            .sheet(isPresented: $isPresentedShareTemplateSheet) {
-                ShareTemplateSheetView(
-                    dDayItem: dDayItem,
-                    dDayText: viewModel.dDayText[dDayItem.pk] ?? "Loading...",
-                    dDayImage: viewModel.dDayImage[dDayItem.pk] ?? nil,
-                    onShare: { image, backgroundColor in
-                        shareToInstagramStory(
-                            image: image,
-                            backgroundTopColor: backgroundColor,
-                            backgroundBottomColor: backgroundColor
-                        )
-                    }
-                )
             }
             .alert("해당 디데이를 삭제하시겠습니까?", isPresented: $isPresentedDeleteAlert) {
                 Button("취소", role: .cancel) { }
@@ -126,13 +111,18 @@ private extension DDayDetailView {
             Section {
                 Button {
                     // 디데이가 아직 계산 중이거나 계산에 실패했으면 공유 이미지에 "Loading…"·오류 문구가
-                    // 그대로 들어가므로, 이유를 알려 주고 공유 시트를 열지 않는다.
+                    // 그대로 들어가므로, 이유를 알려 주고 공유하지 않는다.
                     if let reason = shareUnavailableReason {
                         alertTitle = "지금은 공유할 수 없어요"
                         alertMessage = reason
                         isPresentedErrorAlert = true
                     } else {
-                        isPresentedShareTemplateSheet.toggle()
+                        let view = ShareDDayImageCardView(
+                            dDayItem: dDayItem,
+                            dDayText: viewModel.dDayText[dDayItem.pk] ?? "Loading...",
+                            dDayImage: viewModel.dDayImage[dDayItem.pk] ?? nil
+                        )
+                        shareToInstagramStory(image: view.snapshot())
                     }
                 } label: {
                     Label("Instagram 공유", systemImage: "square.and.arrow.up")

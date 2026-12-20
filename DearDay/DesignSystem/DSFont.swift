@@ -7,8 +7,7 @@
 
 import SwiftUI
 
-/// 앱 전체에서 쓰는 폰트 토큰. 시스템 폰트(SF, Helvetica Neue, Apple SD Gothic Neo)는 쓰지 않고
-/// 기본 서체는 Pretendard, 공유 템플릿의 일부 디자인 요소만 전용 서체를 쓴다. 화면에서는
+/// 앱 전체에서 쓰는 폰트 토큰. 기본 서체는 Pretendard이다. 화면에서는
 /// `.dsFont(_:)` 모디파이어나 `Font.ds(_:)`로 접근한다.
 ///
 /// 폰트 파일은 `DesignSystem/Fonts`에 있고 Info.plist의 `UIAppFonts`로 등록된다.
@@ -33,25 +32,10 @@ enum DSFont {
     case caption
     case caption2
 
-    // MARK: - 고정 크기 (공유 템플릿처럼 이미지로 렌더링되는 곳)
+    // MARK: - 고정 크기
 
     /// Pretendard 고정 크기
     case pretendard(_ size: CGFloat, _ weight: Font.Weight = .regular)
-    /// 타자기 서체 (07 리시트) — 한글은 나눔고딕코딩
-    case courierPrime(_ size: CGFloat, bold: Bool = false)
-    /// 두꺼운 그로테스크 (07 리시트 타이틀) — 한글은 Pretendard Bold
-    case archivoExtraBold(_ size: CGFloat)
-    /// 디필레이아 (05 캘린더의 제목과 캡션) — 한글도 지원
-    case diphylleia(_ size: CGFloat)
-    /// 그리운 오미리 손글씨 (01 폴라로이드의 제목과 디데이) — 상업적 이용·앱 임베딩 허용, 파일 수정·판매 금지
-    case omiri(_ size: CGFloat)
-    /// 가는 필기체 (12 로켓) — 한글은 그리운 오미리
-    case greatVibes(_ size: CGFloat)
-    /// 붓글씨 (12 로켓의 "Dear"와 디데이)
-    case mrDafoe(_ size: CGFloat)
-    /// 국민대학교 성곡 세리프 (12 로켓의 제목·날짜·Dear Day) — 한글 지원.
-    /// 라이선스 CC BY-ND: 상업적 이용 가능, 저작권 표시 필요, 폰트 파일 수정·판매 금지
-    case sungkokSerif(_ size: CGFloat)
 
     var font: Font {
         switch self {
@@ -70,25 +54,6 @@ enum DSFont {
         case .caption2: return Self.textStyle(11, .regular, relativeTo: .caption2)
         case .pretendard(let size, let weight):
             return .custom(Self.pretendardName(weight), fixedSize: size)
-        case .courierPrime(let size, let bold):
-            return Self.withHangul(
-                bold ? FontName.courierPrimeBold : FontName.courierPrime,
-                bold ? FontName.nanumGothicCodingBold : FontName.nanumGothicCoding,
-                size
-            )
-        case .archivoExtraBold(let size):
-            return Self.withHangul(FontName.archivoExtraBold, FontName.pretendardBold, size)
-        case .diphylleia(let size):
-            return .custom(FontName.diphylleia, fixedSize: size)
-        case .omiri(let size):
-            return .custom(FontName.omiri, fixedSize: size)
-        case .greatVibes(let size):
-            // 한글 제목은 같은 손글씨 느낌의 그리운 오미리로
-            return Self.withHangul(FontName.greatVibes, FontName.omiri, size)
-        case .mrDafoe(let size):
-            return Self.withHangul(FontName.mrDafoe, FontName.omiri, size)
-        case .sungkokSerif(let size):
-            return .custom(FontName.sungkokSerif, fixedSize: size)
         }
     }
 
@@ -105,16 +70,6 @@ enum DSFont {
     private static func textStyle(_ size: CGFloat, _ weight: Font.Weight, relativeTo style: Font.TextStyle) -> Font {
         .custom(pretendardName(weight), size: size, relativeTo: style)
     }
-
-    /// 영문은 `latin`, 한글은 `hangul`로 그린다 (CoreText cascade list). 영문 전용 서체에 한글
-    /// 제목이 들어와도 시스템 폰트로 떨어지지 않게 한다.
-    private static func withHangul(_ latin: String, _ hangul: String, _ size: CGFloat) -> Font {
-        guard let base = UIFont(name: latin, size: size) else { return .custom(latin, fixedSize: size) }
-        let descriptor = base.fontDescriptor.addingAttributes([
-            .cascadeList: [UIFontDescriptor(name: hangul, size: size)]
-        ])
-        return Font(UIFont(descriptor: descriptor, size: size) as CTFont)
-    }
 }
 
 /// 번들한 폰트의 PostScript 이름
@@ -123,16 +78,6 @@ enum FontName {
     static let pretendardMedium = "Pretendard-Medium"
     static let pretendardSemiBold = "Pretendard-SemiBold"
     static let pretendardBold = "Pretendard-Bold"
-    static let courierPrime = "CourierPrime-Regular"
-    static let courierPrimeBold = "CourierPrime-Bold"
-    static let archivoExtraBold = "Archivo-ExtraBold"
-    static let diphylleia = "Diphylleia-Regular"
-    static let omiri = "GriunOMIRI-Regular"
-    static let greatVibes = "GreatVibes-Regular"
-    static let mrDafoe = "MrDafoe-Regular"
-    static let sungkokSerif = "KMU-SungkokSerif"
-    static let nanumGothicCoding = "NanumGothicCoding"
-    static let nanumGothicCodingBold = "NanumGothicCoding-Bold"
 }
 
 extension Font {

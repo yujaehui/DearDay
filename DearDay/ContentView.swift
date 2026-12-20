@@ -13,9 +13,6 @@ struct ContentView: View {
     var body: some View {
         DDayView()
             .onAppear {
-                #if DEBUG
-                ShareTemplateDebugExporter.exportAllIfRequested()
-                #endif
                 if !isRequested {
                     NotificationManager.shared.requestAuthorization { granted in
                         if granted {

@@ -16,7 +16,6 @@ struct DDayView: View {
     @State private var selectedTab: MainTab = .dDay
     @State private var isPresentedAddFolder = false
     @State private var isPresentedFontLicense = false
-    @State private var restoreAlertMessage: String?
     @Namespace private var tabIndicator
 
     /// 메인 화면 상단 탭
@@ -72,14 +71,6 @@ struct DDayView: View {
             }
             .sheet(isPresented: $isPresentedFontLicense) {
                 FontLicenseView()
-            }
-            .alert(
-                "구매 복원",
-                isPresented: Binding(get: { restoreAlertMessage != nil }, set: { if !$0 { restoreAlertMessage = nil } })
-            ) {
-                Button("확인", role: .cancel) {}
-            } message: {
-                Text(restoreAlertMessage ?? "")
             }
         }
         .dsTint(.textSecondary)
@@ -219,28 +210,11 @@ private extension DDayView {
                 } label: {
                     Label("폰트 라이선스", systemImage: "textformat")
                 }
-                Button {
-                    Task { await restorePurchases() }
-                } label: {
-                    Label("구매 복원", systemImage: "arrow.clockwise")
-                }
             }
         } label: {
             Image(systemName: "ellipsis")
                 .dsForeground(.textSecondary)
                 .rotationEffect(.degrees(90))
-        }
-    }
-
-    /// 앱을 다시 설치했거나 기기를 바꾼 사용자가 프리미엄 템플릿을 되찾는다 (앱 심사 필수 항목).
-    private func restorePurchases() async {
-        do {
-            try await PurchaseManager.shared.restore()
-            restoreAlertMessage = PurchaseManager.shared.isPremiumUnlocked
-                ? "프리미엄 템플릿을 복원했어요."
-                : "이 Apple 계정으로 구매한 내역을 찾지 못했어요."
-        } catch {
-            restoreAlertMessage = "복원하지 못했어요. \(error.localizedDescription)"
         }
     }
 }

@@ -44,11 +44,6 @@ enum DSColor {
     case onPhoto
     case onPhotoSecondary
 
-    // MARK: - 공유 템플릿 아트워크 (모드와 관계없이 고정)
-
-    /// 공유 이미지로 렌더링되는 템플릿 전용 컬러
-    case template(DSTemplateColor)
-
     var color: Color {
         switch self {
         case .textPrimary: return Color(light: "201E1D", dark: "F3F2F2")
@@ -67,73 +62,8 @@ enum DSColor {
         case .selection: return Color(light: "FFCC00", dark: "FFD60A")
         case .onPhoto: return Color(hex: "FFFFFF")
         case .onPhotoSecondary: return Color(hex: "FFFFFF").opacity(0.8)
-        case .template(let color): return color.color
         }
     }
-}
-
-/// 공유 템플릿 아트워크 컬러. 공유 이미지로 렌더링되므로 다크 모드에서도 바뀌지 않는다.
-enum DSTemplateColor: String {
-    // MARK: 공통
-    case white = "FFFFFF"
-    case black = "000000"
-    case ink = "1A1A1A"
-    case inkDeep = "111111"
-    case hairline = "E4E2DE"
-    case cardShadow = "8E8E93"
-    /// 사진이 없을 때 보여주는 빈 칸 (02 · 04 · 06 · 08 · 12)
-    case photoPlaceholder = "E6E3E0"
-    /// 흰 카드가 돋보이도록 깔아 주는 옅은 회색 스토리 배경 (04 · 06 · 07 · 08)
-    case cardGround = "ECEAE6"
-
-    // MARK: 01 폴라로이드
-    case tapeBlue = "96B2CD"
-
-    // MARK: 03 포토 부스
-    case posterPaper = "FBFBFA"
-    case posterPlaceholderLine = "DCDAD6"
-    case posterFooter = "3A3A3A"
-
-    // MARK: 05 캘린더
-    case calendarAccent = "B4472B"
-    case calendarGridLine = "B8AEA0"
-    case calendarNumber = "6F665C"
-    case calendarLabel = "8A7F74"
-
-    // MARK: 06 캘린더 II
-    case calendar2Ink = "2B2B2B"
-    case calendar2Sub = "9A9590"
-    case calendar2Accent = "E8A23A"
-    case calendar2Today = "7BAE7F"
-
-    // MARK: 07 리시트 · 08 리시트 II
-    // 흰 종이 + 검은 잉크 — 공통 white / ink를 쓴다.
-
-    // MARK: 09 봉투 초대장
-    case envelopeRed = "C0201C"
-
-    // MARK: 10 모노 스프레드
-    case monoGround = "D6D4D0"
-
-    // MARK: 11 하트 포스터
-    case heartPanel = "7A1F2B"
-    case heartDot = "F6EFE6"
-    case heartCaption = "8B8B8B"
-    case heartPlaceholder = "F8F7F5"
-
-    // MARK: 12 로켓
-    case locketRed = "B5161C"
-    case locketGray = "8E8A88"
-
-    // MARK: 13 뮤직 플레이어
-    case nowPlayingGround = "2E2E2E"
-    case nowPlayingGlass = "8C8C8C"
-    case nowPlayingArtworkTop = "3B4A63"
-    case nowPlayingArtworkBottom = "1E2533"
-
-    /// `RRGGBB` — 인스타그램 스토리 배경색처럼 문자열이 필요한 곳에서 쓴다.
-    var hex: String { rawValue }
-    var color: Color { Color(hex: rawValue) }
 }
 
 extension Color {
