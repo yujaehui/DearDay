@@ -34,7 +34,11 @@ enum ShareTemplateKind: Int, CaseIterable, Identifiable {
         switch self {
         case .basic:
             // 00은 상세 화면과 맞추기 위해 아이폰 pt 단위로 레이아웃한 뒤 키운다.
-            return ShareTemplateSpec(name: "BASIC", renderScale: ShareCanvas.width / Template00BasicView.pointWidth)
+            // 예전 공유처럼 카드가 스토리 폭을 꽉 채우도록 박스를 캔버스 전체로 둔다 (`Template00BasicView.snapshot`).
+            return ShareTemplateSpec(
+                name: "BASIC", contentBox: ShareCanvas.size,
+                renderScale: ShareCanvas.width / Template00BasicView.pointWidth
+            )
         case .polaroid:
             // 비율은 그대로 두고 조금만 키운다.
             return ShareTemplateSpec(name: "POLAROID", contentBox: CGSize(width: 1000, height: 1700))
@@ -126,6 +130,9 @@ enum ShareTemplateKind: Int, CaseIterable, Identifiable {
     /// 모든 템플릿이 비슷한 크기로 나온다.
     @MainActor
     func renderImage(data: ShareTemplateData) -> UIImage? {
+        // 00은 예전과 똑같이 화면 캡처 방식으로 만든다.
+        if self == .basic { return Template00BasicView.snapshot(data: data) }
+
         guard var content = renderContent(data: data, scale: renderScale * ShareCanvas.outputScale) else { return nil }
 
         // 캔버스 px 단위의 콘텐츠 크기 (00은 pt 단위로 레이아웃된다)
